@@ -12,26 +12,87 @@
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       background-color: #f4f5f7;
       -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.25s ease;
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .drag-handle { touch-action: none; cursor: grab; }
     .drag-handle:active { cursor: grabbing; }
     .dragging-row { opacity: 0.5; background-color: #eef2ff !important; }
-    .drag-over-row { border-top: 2px solid #4f46e5 !important; }
+    .drag-over-row { border-top: 2px solid #00467F !important; }
+
+    /* ANA Theme (applied only when Japan is selected) */
+    body.theme-ana {
+      background-color: #f0f5fa;
+    }
+    body.theme-ana .ana-header {
+      background: linear-gradient(135deg, #001f42 0%, #00467F 75%, #0066a4 100%);
+      border-bottom-color: #0095D9;
+      color: #ffffff;
+    }
+    body.theme-ana .ana-header h1 {
+      color: #ffffff;
+    }
+    body.theme-ana .ana-stripe {
+      display: block;
+      height: 4px;
+      background: linear-gradient(90deg, #0095D9 0%, #0095D9 65%, #002B5C 65%, #002B5C 100%);
+    }
+    .ana-stripe { display: none; }
+    body.theme-ana .ana-export-btn {
+      background-color: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+    }
+    body.theme-ana .ana-mode-wrap {
+      background-color: rgba(255, 255, 255, 0.15);
+    }
+    body.theme-ana .ana-mode-inactive {
+      color: rgba(255, 255, 255, 0.78);
+    }
+    body.theme-ana .ana-summary-card {
+      background: linear-gradient(135deg, #002B5C 0%, #00467F 65%, #0095D9 135%) !important;
+      position: relative;
+      overflow: hidden;
+    }
+    body.theme-ana .ana-summary-card::after {
+      content: "";
+      position: absolute;
+      right: -28px;
+      top: -28px;
+      width: 120px;
+      height: 120px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.06);
+      pointer-events: none;
+    }
+    body.theme-ana .ana-primary-btn {
+      background-color: #00467F !important;
+    }
+    body.theme-ana .ana-primary-btn:hover {
+      background-color: #003561 !important;
+    }
+    body.theme-ana .ana-badge-tag {
+      display: inline-flex !important;
+    }
+    .ana-badge-tag { display: none; }
   </style>
 </head>
 <body class="text-slate-800 pb-20">
   <div id="app" class="max-w-lg mx-auto min-h-screen flex flex-col">
     <!-- Top Header -->
-    <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <header class="ana-header bg-white border-b border-slate-200 sticky top-0 z-30 transition-colors">
+      <div class="ana-stripe"></div>
       <div class="px-4 py-3 flex items-center justify-between">
         <div class="flex items-center gap-2">
           <span class="text-xl" id="header-emoji">💴</span>
-          <h1 class="font-bold text-lg tracking-tight text-slate-900">Travel Ledger</h1>
+          <div class="flex items-baseline gap-2">
+            <h1 class="font-bold text-lg tracking-tight text-slate-900">Travel Ledger</h1>
+            <span class="ana-badge-tag text-[10px] font-extrabold tracking-widest uppercase px-1.5 py-0.5 rounded bg-sky-400/20 text-sky-100 border border-sky-300/30">ANA</span>
+          </div>
         </div>
         <div class="flex items-center gap-2">
-          <button onclick="exportCSV()" class="text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200 px-3 py-1.5 rounded-lg active:scale-95 transition">
+          <button onclick="exportCSV()" class="ana-export-btn text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200 px-3 py-1.5 rounded-lg active:scale-95 transition">
             匯出 Excel
           </button>
         </div>
@@ -42,7 +103,7 @@
 
       <!-- Mode Switcher (Cash / Credit Card) -->
       <div class="px-4 pb-2.5">
-        <div class="grid grid-cols-2 bg-slate-100 p-1 rounded-xl">
+        <div class="ana-mode-wrap grid grid-cols-2 bg-slate-100 p-1 rounded-xl">
           <button onclick="switchMode('cash')" id="mode-btn-cash" class="py-1.5 text-xs font-semibold rounded-lg transition">
             💵 Cash (現金)
           </button>
@@ -56,32 +117,32 @@
     <!-- Main Content: CASH VIEW -->
     <main id="view-cash" class="flex-1 p-4 space-y-4">
       <!-- Balance Summary Card -->
-      <section class="bg-slate-900 text-white rounded-2xl p-4 shadow-sm">
+      <section class="ana-summary-card bg-slate-900 text-white rounded-2xl p-4 shadow-sm">
         <div class="flex items-center justify-between mb-1">
-          <span class="text-xs text-slate-300 font-medium" id="balance-label">目前剩餘現金</span>
-          <span class="text-xs text-slate-400" id="currency-badge">JPY</span>
+          <span class="text-xs text-slate-200 font-medium" id="balance-label">目前剩餘現金</span>
+          <span class="text-xs text-sky-200 font-semibold" id="currency-badge">JPY</span>
         </div>
         <div class="text-3xl font-bold tracking-tight mb-4" id="current-balance">¥0</div>
 
-        <div class="grid grid-cols-3 gap-2 pt-3 border-t border-slate-700/80 text-xs">
+        <div class="grid grid-cols-3 gap-2 pt-3 border-t border-white/20 text-xs">
           <div onclick="editBookForward()" class="cursor-pointer active:opacity-75">
-            <div class="text-slate-400 mb-0.5">Brought Forward ✎</div>
-            <div class="font-semibold text-slate-100" id="summary-bf">¥0</div>
+            <div class="text-sky-100/80 mb-0.5">Brought Forward ✎</div>
+            <div class="font-semibold text-white" id="summary-bf">¥0</div>
           </div>
           <div>
-            <div class="text-slate-400 mb-0.5">Cash In (唱錢)</div>
-            <div class="font-semibold text-emerald-400" id="summary-in">¥0</div>
+            <div class="text-sky-100/80 mb-0.5">Cash In (唱錢)</div>
+            <div class="font-semibold text-emerald-300" id="summary-in">¥0</div>
           </div>
           <div>
-            <div class="text-slate-400 mb-0.5">Total Expense</div>
-            <div class="font-semibold text-rose-400" id="summary-out">¥0</div>
+            <div class="text-sky-100/80 mb-0.5">Total Expense</div>
+            <div class="font-semibold text-rose-300" id="summary-out">¥0</div>
           </div>
         </div>
       </section>
 
       <!-- Action Buttons -->
       <section class="grid grid-cols-2 gap-2.5">
-        <button onclick="openEntryModal('expense')" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-xl shadow-sm active:scale-98 transition text-sm">
+        <button onclick="openEntryModal('expense')" class="ana-primary-btn bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-xl shadow-sm active:scale-98 transition text-sm">
           ＋ 記支出 (Expense)
         </button>
         <button onclick="openEntryModal('cashin')" class="bg-white border border-slate-300 text-slate-800 font-semibold py-3 rounded-xl shadow-sm active:scale-98 transition text-sm">
@@ -93,7 +154,7 @@
       <section class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
         <div class="flex items-center justify-between mb-2.5">
           <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">分類統計</h2>
-          <button onclick="clearFilter()" id="clear-filter-btn" class="hidden text-xs text-indigo-600 font-medium">顯示全部</button>
+          <button onclick="clearFilter()" id="clear-filter-btn" class="hidden text-xs text-sky-700 font-medium">顯示全部</button>
         </div>
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-2" id="category-stats"></div>
       </section>
@@ -114,28 +175,28 @@
     <!-- Main Content: CREDIT CARD VIEW -->
     <main id="view-card" class="hidden flex-1 p-4 space-y-4">
       <!-- Credit Card Summary Card -->
-      <section class="bg-indigo-950 text-white rounded-2xl p-4 shadow-sm">
+      <section class="ana-summary-card bg-indigo-950 text-white rounded-2xl p-4 shadow-sm">
         <div class="flex items-center justify-between mb-1">
-          <span class="text-xs text-indigo-200 font-medium" id="card-total-label">旅行相關總額 (Exclude 非旅行)</span>
-          <span class="text-xs text-indigo-300" id="card-currency-badge">JPY</span>
+          <span class="text-xs text-sky-100 font-medium" id="card-total-label">旅行相關總額 (Exclude 非旅行)</span>
+          <span class="text-xs text-sky-200 font-semibold" id="card-currency-badge">JPY</span>
         </div>
         <div class="text-3xl font-bold tracking-tight mb-4" id="card-travel-total">¥0</div>
 
-        <div class="grid grid-cols-2 gap-2 pt-3 border-t border-indigo-800/80 text-xs">
+        <div class="grid grid-cols-2 gap-2 pt-3 border-t border-white/20 text-xs">
           <div>
-            <div class="text-indigo-300 mb-0.5">全部總額 (Show 晒)</div>
+            <div class="text-sky-100/80 mb-0.5">全部總額 (Show 晒)</div>
             <div class="font-semibold text-white" id="card-all-total">¥0 (0 筆)</div>
           </div>
           <div>
-            <div class="text-indigo-300 mb-0.5">非旅行項目 (未 Tick)</div>
-            <div class="font-semibold text-indigo-200" id="card-excluded-sum">¥0 (0 筆)</div>
+            <div class="text-sky-100/80 mb-0.5">非旅行項目 (未 Tick)</div>
+            <div class="font-semibold text-sky-100" id="card-excluded-sum">¥0 (0 筆)</div>
           </div>
         </div>
       </section>
 
       <!-- Add Card Entry Button -->
       <section>
-        <button onclick="openCardModal()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-xl shadow-sm active:scale-98 transition text-sm">
+        <button onclick="openCardModal()" class="ana-primary-btn w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-xl shadow-sm active:scale-98 transition text-sm">
           ＋ 記信用卡消費 (Add Card Expense)
         </button>
       </section>
@@ -144,7 +205,7 @@
       <section class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
         <div class="flex items-center justify-between mb-2.5">
           <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">按卡統計 (只計旅行相關)</h2>
-          <button onclick="clearCardFilter()" id="clear-card-filter-btn" class="hidden text-xs text-indigo-600 font-medium">顯示全部</button>
+          <button onclick="clearCardFilter()" id="clear-card-filter-btn" class="hidden text-xs text-sky-700 font-medium">顯示全部</button>
         </div>
         <div class="grid grid-cols-2 gap-2" id="card-stats"></div>
       </section>
@@ -176,11 +237,11 @@
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-medium text-slate-600 mb-1">日期 (Date)</label>
-            <input type="date" id="entry-date" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <input type="date" id="entry-date" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-600" />
           </div>
           <div id="category-field">
             <label class="block text-xs font-medium text-slate-600 mb-1">種類 (Category)</label>
-            <select id="entry-category" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <select id="entry-category" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-600">
               <option value="Food">Food</option>
               <option value="Transport">Transport</option>
               <option value="Sightseeing">Sightseeing</option>
@@ -191,15 +252,15 @@
         </div>
         <div>
           <label class="block text-xs font-medium text-slate-600 mb-1">描述 (Description)</label>
-          <input type="text" id="entry-desc" placeholder="例如：curry chick@coco" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <input type="text" id="entry-desc" placeholder="例如：curry chick@coco" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-600" />
         </div>
         <div>
           <label class="block text-xs font-medium text-slate-600 mb-1" id="entry-amount-label">金額 (Amount)</label>
-          <input type="number" step="any" min="0.01" id="entry-amount" placeholder="5000" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <input type="number" step="any" min="0.01" id="entry-amount" placeholder="5000" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-600" />
         </div>
         <div class="pt-2 flex gap-2">
           <button type="button" onclick="closeEntryModal()" class="flex-1 py-2.5 rounded-xl border border-slate-300 text-sm font-medium text-slate-700">取消</button>
-          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold">儲存</button>
+          <button type="submit" class="ana-primary-btn flex-1 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold">儲存</button>
         </div>
       </form>
     </div>
@@ -217,11 +278,11 @@
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-medium text-slate-600 mb-1">日期 (Date)</label>
-            <input type="date" id="card-date" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <input type="date" id="card-date" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-600" />
           </div>
           <div>
             <label class="block text-xs font-medium text-slate-600 mb-1">用邊張卡 (Card)</label>
-            <select id="card-name" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <select id="card-name" onchange="handleCardSelectChange()" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-600">
               <option value="AE">AE</option>
               <option value="AE explorer">AE explorer</option>
               <option value="ANA card">ANA card</option>
@@ -229,20 +290,24 @@
             </select>
           </div>
         </div>
+        <div id="custom-card-field" class="hidden">
+          <label class="block text-xs font-medium text-slate-600 mb-1">新卡名稱 (New Card Name)</label>
+          <input type="text" id="custom-card-name" placeholder="例如：HSBC Visa Signature" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-600" />
+        </div>
         <div>
           <label class="block text-xs font-medium text-slate-600 mb-1">舖頭名 (Shop Name)</label>
-          <input type="text" id="card-shop" placeholder="例如：Uniqlo Ginza" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <input type="text" id="card-shop" placeholder="例如：Uniqlo Ginza" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-600" />
         </div>
         <div>
           <label class="block text-xs font-medium text-slate-600 mb-1">項目名稱 (Item Name)</label>
-          <input type="text" id="card-item" placeholder="例如：Heattech + 襪" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <input type="text" id="card-item" placeholder="例如：Heattech + 襪" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-600" />
         </div>
         <div>
           <label class="block text-xs font-medium text-slate-600 mb-1" id="card-amount-label">金額 (Amount)</label>
-          <input type="number" step="any" min="0.01" id="card-amount" placeholder="3980" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <input type="number" step="any" min="0.01" id="card-amount" placeholder="3980" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-600" />
         </div>
         <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
-          <input type="checkbox" id="card-travel-related" checked class="w-4 h-4 text-indigo-600 rounded border-slate-300 focus:ring-indigo-500" />
+          <input type="checkbox" id="card-travel-related" checked class="w-4 h-4 text-sky-700 rounded border-slate-300 focus:ring-sky-600" />
           <div>
             <div class="text-xs font-semibold text-slate-800">同旅行有關 (計入 Exclude 總額)</div>
             <div class="text-[11px] text-slate-500">唔 Tick 依然會計入「全部總額」，但唔計入旅行總額</div>
@@ -250,7 +315,7 @@
         </label>
         <div class="pt-2 flex gap-2">
           <button type="button" onclick="closeCardModal()" class="flex-1 py-2.5 rounded-xl border border-slate-300 text-sm font-medium text-slate-700">取消</button>
-          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold">儲存</button>
+          <button type="submit" class="ana-primary-btn flex-1 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold">儲存</button>
         </div>
       </form>
     </div>
@@ -288,7 +353,7 @@
           <input type="text" id="new-country-code" placeholder="貨幣代碼 (如: SGD)" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm uppercase" />
           <input type="text" id="new-country-symbol" placeholder="符號 (如: S$)" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
         </div>
-        <button type="submit" class="w-full py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold">加入帳本</button>
+        <button type="submit" class="ana-primary-btn w-full py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold">加入帳本</button>
       </form>
     </div>
   </div>
@@ -298,15 +363,22 @@
     const CATEGORIES = ['Food', 'Transport', 'Sightseeing', 'Stamp', 'Others'];
     const CAT_EMOJI = { Food: '🍜', Transport: '🚆', Sightseeing: '⛩️', Stamp: '📮', Others: '🛍️' };
     const PRESET_CARDS = ['AE', 'AE explorer', 'ANA card', 'ANA apple'];
+    const ADD_NEW_CARD_VAL = '__ADD_NEW_CARD__';
 
     let state = loadState();
     let currentMode = 'cash';
     let activeCategoryFilter = null;
     let activeCardFilter = null;
 
+    function isJapanCountry(c) {
+      if (!c) return false;
+      return c.id === 'jp' || c.currency === 'JPY' || /日本|japan/i.test(c.name || '');
+    }
+
     function defaultState() {
       return {
         activeId: 'jp',
+        customCards: [],
         countries: [
           {
             id: 'jp',
@@ -330,6 +402,7 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           if (parsed && Array.isArray(parsed.countries) && parsed.countries.length > 0) {
+            if (!Array.isArray(parsed.customCards)) parsed.customCards = [];
             parsed.countries.forEach(c => {
               if (!Array.isArray(c.transactions)) c.transactions = [];
               if (!Array.isArray(c.cardTransactions)) c.cardTransactions = [];
@@ -352,6 +425,11 @@
       return c;
     }
 
+    function getAllCardNames(extraList = []) {
+      const set = new Set([...PRESET_CARDS, ...(state.customCards || []), ...extraList]);
+      return [...set].filter(Boolean);
+    }
+
     function formatMoney(num, symbol) {
       const n = Number(num) || 0;
       const formatted = Number.isInteger(n) ? n.toLocaleString('en-US') : n.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
@@ -365,6 +443,8 @@
 
     function render() {
       const active = getActiveCountry();
+      const isANA = isJapanCountry(active);
+      document.body.classList.toggle('theme-ana', isANA);
 
       const cashBtn = document.getElementById('mode-btn-cash');
       const cardBtn = document.getElementById('mode-btn-card');
@@ -372,32 +452,47 @@
       const viewCard = document.getElementById('view-card');
 
       if (currentMode === 'cash') {
-        cashBtn.className = 'py-1.5 text-xs font-semibold rounded-lg transition bg-white text-slate-900 shadow-sm';
-        cardBtn.className = 'py-1.5 text-xs font-semibold rounded-lg transition text-slate-500';
+        cashBtn.className = isANA
+          ? 'py-1.5 text-xs font-semibold rounded-lg transition bg-white text-[#00467F] shadow-sm'
+          : 'py-1.5 text-xs font-semibold rounded-lg transition bg-white text-slate-900 shadow-sm';
+        cardBtn.className = isANA
+          ? 'py-1.5 text-xs font-semibold rounded-lg transition ana-mode-inactive'
+          : 'py-1.5 text-xs font-semibold rounded-lg transition text-slate-500';
         viewCash.classList.remove('hidden');
         viewCard.classList.add('hidden');
-        document.getElementById('header-emoji').textContent = '💴';
+        document.getElementById('header-emoji').textContent = isANA ? '✈️' : '💴';
       } else {
-        cardBtn.className = 'py-1.5 text-xs font-semibold rounded-lg transition bg-white text-indigo-700 shadow-sm';
-        cashBtn.className = 'py-1.5 text-xs font-semibold rounded-lg transition text-slate-500';
+        cardBtn.className = isANA
+          ? 'py-1.5 text-xs font-semibold rounded-lg transition bg-white text-[#00467F] shadow-sm'
+          : 'py-1.5 text-xs font-semibold rounded-lg transition bg-white text-indigo-700 shadow-sm';
+        cashBtn.className = isANA
+          ? 'py-1.5 text-xs font-semibold rounded-lg transition ana-mode-inactive'
+          : 'py-1.5 text-xs font-semibold rounded-lg transition text-slate-500';
         viewCash.classList.add('hidden');
         viewCard.classList.remove('hidden');
-        document.getElementById('header-emoji').textContent = '💳';
+        document.getElementById('header-emoji').textContent = isANA ? '✈️' : '💳';
       }
 
       const tabsEl = document.getElementById('country-tabs');
       tabsEl.innerHTML = state.countries.map(c => {
         const isActive = c.id === active.id;
+        if (isANA) {
+          return `<button onclick="switchCountry('${c.id}')" class="shrink-0 text-xs font-semibold px-3 py-1.5 rounded-full border transition ${
+            isActive ? 'bg-white text-[#00467F] border-white shadow-sm' : 'bg-white/15 text-white border-white/25 hover:bg-white/25'
+          }">${c.emoji} ${c.name}</button>`;
+        }
         return `<button onclick="switchCountry('${c.id}')" class="shrink-0 text-xs font-semibold px-3 py-1.5 rounded-full border transition ${
           isActive ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
         }">${c.emoji} ${c.name}</button>`;
-      }).join('') + `<button onclick="openCountryModal()" class="shrink-0 text-xs font-semibold px-3 py-1.5 rounded-full border border-dashed border-slate-300 text-slate-600 hover:bg-slate-50">＋ 新增國家</button>`;
+      }).join('') + `<button onclick="openCountryModal()" class="shrink-0 text-xs font-semibold px-3 py-1.5 rounded-full border border-dashed transition ${
+        isANA ? 'border-white/40 text-white/90 hover:bg-white/15' : 'border-slate-300 text-slate-600 hover:bg-slate-50'
+      }">＋ 新增國家</button>`;
 
-      renderCashView(active);
-      renderCardView(active);
+      renderCashView(active, isANA);
+      renderCardView(active, isANA);
     }
 
-    function renderCashView(active) {
+    function renderCashView(active, isANA) {
       const cashIn = active.transactions.filter(t => t.type === 'cashin').reduce((s, t) => s + Number(t.amount), 0);
       const expense = active.transactions.filter(t => t.type === 'expense').reduce((s, t) => s + Number(t.amount), 0);
       const balance = (Number(active.bookForward) || 0) + cashIn - expense;
@@ -417,7 +512,7 @@
         const sum = active.transactions.filter(t => t.type === 'expense' && t.category === cat).reduce((s, t) => s + Number(t.amount), 0);
         const selected = activeCategoryFilter === cat;
         return `<button onclick="toggleFilter('${cat}')" class="text-left p-2.5 rounded-xl border transition ${
-          selected ? 'bg-indigo-50 border-indigo-300' : 'bg-slate-50 border-slate-100 hover:border-slate-200'
+          selected ? (isANA ? 'bg-sky-50 border-sky-400' : 'bg-indigo-50 border-indigo-300') : 'bg-slate-50 border-slate-100 hover:border-slate-200'
         }">
           <div class="text-[11px] text-slate-500 mb-0.5">${CAT_EMOJI[cat] || ''} ${cat}</div>
           <div class="text-xs font-bold text-slate-800">${formatMoney(sum, active.symbol)}</div>
@@ -455,14 +550,14 @@
             <div class="min-w-0">
               <div class="flex items-center gap-1.5 mb-0.5">
                 <span class="text-xs font-semibold text-slate-900 truncate">${escapeHtml(t.description)}</span>
-                <span class="text-[10px] px-1.5 py-0.5 rounded font-medium ${isIn ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-600'}">${isIn ? 'Cash In' : t.category}</span>
+                <span class="text-[10px] px-1.5 py-0.5 rounded font-medium ${isIn ? 'bg-emerald-50 text-emerald-700' : (isANA ? 'bg-sky-50 text-[#00467F]' : 'bg-slate-100 text-slate-600')}">${isIn ? 'Cash In' : t.category}</span>
               </div>
               <div class="text-[11px] text-slate-400">${t.date} · 餘額 ${formatMoney(t.runningBalance, active.symbol)}</div>
             </div>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             <span class="text-sm font-bold ${isIn ? 'text-emerald-600' : 'text-slate-900'}">${isIn ? '+' : '-'}${formatMoney(t.amount, active.symbol)}</span>
-            <button onclick="openEditCashModal('${t.id}')" class="text-slate-400 hover:text-indigo-600 text-xs px-1" title="編輯">✎</button>
+            <button onclick="openEditCashModal('${t.id}')" class="text-slate-400 hover:text-[#00467F] text-xs px-1" title="編輯">✎</button>
             <button onclick="deleteTx('${t.id}')" class="text-slate-300 hover:text-rose-500 text-base leading-none px-1" title="刪除">&times;</button>
           </div>
         </div>`;
@@ -471,7 +566,7 @@
       if (canDrag) enableDragAndDrop(listEl, 'cash');
     }
 
-    function renderCardView(active) {
+    function renderCardView(active, isANA) {
       const cards = active.cardTransactions || [];
       const included = cards.filter(t => t.travelRelated);
       const excluded = cards.filter(t => !t.travelRelated);
@@ -486,10 +581,7 @@
       document.getElementById('card-all-total').textContent = `${formatMoney(allTotal, active.symbol)} (${cards.length} 筆)`;
       document.getElementById('card-excluded-sum').textContent = `${formatMoney(excludedTotal, active.symbol)} (${excluded.length} 筆)`;
 
-      // Preset 4 cards + any legacy card names
-      const extraCards = [...new Set(cards.map(t => t.card).filter(n => n && !PRESET_CARDS.includes(n)))];
-      const allCardNames = [...PRESET_CARDS, ...extraCards];
-
+      const allCardNames = getAllCardNames(cards.map(t => t.card));
       const statsEl = document.getElementById('card-stats');
       document.getElementById('clear-card-filter-btn').classList.toggle('hidden', !activeCardFilter);
 
@@ -497,7 +589,7 @@
         const sum = cards.filter(t => t.card === name && t.travelRelated).reduce((s, t) => s + Number(t.amount), 0);
         const selected = activeCardFilter === name;
         return `<button onclick="toggleCardFilter('${escapeJs(name)}')" class="text-left px-3 py-2 rounded-xl border transition ${
-          selected ? 'bg-indigo-50 border-indigo-300' : 'bg-slate-50 border-slate-100 hover:border-slate-200'
+          selected ? (isANA ? 'bg-sky-50 border-sky-400' : 'bg-indigo-50 border-indigo-300') : 'bg-slate-50 border-slate-100 hover:border-slate-200'
         }">
           <div class="text-[11px] text-slate-500 mb-0.5">💳 ${escapeHtml(name)}</div>
           <div class="text-xs font-bold text-slate-800">${formatMoney(sum, active.symbol)}</div>
@@ -523,23 +615,23 @@
 
       listEl.innerHTML = displayList.map(t => {
         const isRel = !!t.travelRelated;
-        return `<div class="px-3 py-3 flex items-center justify-between gap-2 transition ${isRel ? 'bg-white' : 'bg-slate-50/70 opacity-75'}" data-id="${t.id}" ${canDrag ? 'draggable="true"' : ''}>
+        return `<div class="px-3 py-3 flex items-center justify-between gap-2 transition ${isRel ? 'bg-white' : 'bg-slate-50'}" data-id="${t.id}" ${canDrag ? 'draggable="true"' : ''}>
           <div class="flex items-center gap-2 min-w-0">
             ${canDrag ? `<span class="drag-handle text-slate-300 hover:text-slate-500 text-base leading-none select-none px-1" title="拖拉排序">⋮⋮</span>` : ''}
-            <input type="checkbox" ${isRel ? 'checked' : ''} onchange="toggleCardTravelRelated('${t.id}')" class="w-4 h-4 text-indigo-600 rounded border-slate-300 shrink-0" title="同旅行有關" />
+            <input type="checkbox" ${isRel ? 'checked' : ''} onchange="toggleCardTravelRelated('${t.id}')" class="w-4 h-4 text-[#00467F] rounded border-slate-300 shrink-0" title="同旅行有關" />
             <div class="min-w-0">
               <div class="flex items-center gap-1.5 flex-wrap mb-0.5">
                 <span class="text-xs font-semibold text-slate-900 truncate">${escapeHtml(t.shop)}</span>
-                <span class="text-[10px] px-1.5 py-0.5 rounded font-medium bg-indigo-50 text-indigo-700">${escapeHtml(t.card)}</span>
-                ${!isRel ? '<span class="text-[10px] px-1.5 py-0.5 rounded font-medium bg-slate-200 text-slate-600">非旅行</span>' : ''}
+                <span class="text-[10px] px-1.5 py-0.5 rounded font-medium ${isANA ? 'bg-sky-50 text-[#00467F]' : 'bg-indigo-50 text-indigo-700'}">${escapeHtml(t.card)}</span>
+                ${!isRel ? '<span class="text-[10px] px-1.5 py-0.5 rounded font-medium bg-amber-100 text-amber-800">非旅行</span>' : ''}
               </div>
               <div class="text-[11px] text-slate-600 truncate">${escapeHtml(t.item)}</div>
               <div class="text-[10px] text-slate-400">${t.date}</div>
             </div>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
-            <span class="text-sm font-bold ${isRel ? 'text-slate-900' : 'text-slate-400 line-through'}">${formatMoney(t.amount, active.symbol)}</span>
-            <button onclick="openEditCardModal('${t.id}')" class="text-slate-400 hover:text-indigo-600 text-xs px-1" title="編輯">✎</button>
+            <span class="text-sm font-bold text-slate-900">${formatMoney(t.amount, active.symbol)}</span>
+            <button onclick="openEditCardModal('${t.id}')" class="text-slate-400 hover:text-[#00467F] text-xs px-1" title="編輯">✎</button>
             <button onclick="deleteCardTx('${t.id}')" class="text-slate-300 hover:text-rose-500 text-base leading-none px-1" title="刪除">&times;</button>
           </div>
         </div>`;
@@ -741,10 +833,21 @@
 
     function populateCardSelectOptions(selectedValue) {
       const sel = document.getElementById('card-name');
-      const options = [...PRESET_CARDS];
-      if (selectedValue && !options.includes(selectedValue)) options.push(selectedValue);
-      sel.innerHTML = options.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('');
-      sel.value = selectedValue && options.includes(selectedValue) ? selectedValue : PRESET_CARDS[0];
+      const allCards = getAllCardNames(selectedValue ? [selectedValue] : []);
+      sel.innerHTML = allCards.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('') +
+        `<option value="${ADD_NEW_CARD_VAL}">＋ 新增其他卡...</option>`;
+      sel.value = selectedValue && allCards.includes(selectedValue) ? selectedValue : PRESET_CARDS[0];
+      handleCardSelectChange();
+    }
+
+    function handleCardSelectChange() {
+      const sel = document.getElementById('card-name');
+      const customField = document.getElementById('custom-card-field');
+      const customInput = document.getElementById('custom-card-name');
+      const isAdding = sel.value === ADD_NEW_CARD_VAL;
+      customField.classList.toggle('hidden', !isAdding);
+      customInput.required = isAdding;
+      if (isAdding) customInput.focus();
     }
 
     function openCardModal() {
@@ -753,6 +856,7 @@
       document.getElementById('card-modal-title').textContent = '新增信用卡消費';
       document.getElementById('card-amount-label').textContent = `金額 (${active.currency})`;
       document.getElementById('card-date').value = new Date().toISOString().split('T')[0];
+      document.getElementById('custom-card-name').value = '';
       populateCardSelectOptions(PRESET_CARDS[0]);
       document.getElementById('card-shop').value = '';
       document.getElementById('card-item').value = '';
@@ -770,6 +874,7 @@
       document.getElementById('card-modal-title').textContent = '編輯信用卡消費';
       document.getElementById('card-amount-label').textContent = `金額 (${active.currency})`;
       document.getElementById('card-date').value = tx.date;
+      document.getElementById('custom-card-name').value = '';
       populateCardSelectOptions(tx.card);
       document.getElementById('card-shop').value = tx.shop;
       document.getElementById('card-item').value = tx.item;
@@ -788,9 +893,21 @@
       e.preventDefault();
       const active = getActiveCountry();
       const editId = document.getElementById('card-id').value;
+      const selVal = document.getElementById('card-name').value;
+      let cardName = selVal;
+
+      if (selVal === ADD_NEW_CARD_VAL) {
+        cardName = document.getElementById('custom-card-name').value.trim();
+        if (!cardName) return;
+        if (!Array.isArray(state.customCards)) state.customCards = [];
+        if (!PRESET_CARDS.includes(cardName) && !state.customCards.includes(cardName)) {
+          state.customCards.push(cardName);
+        }
+      }
+
       const payload = {
         date: document.getElementById('card-date').value,
-        card: document.getElementById('card-name').value,
+        card: cardName,
         shop: document.getElementById('card-shop').value.trim(),
         item: document.getElementById('card-item').value.trim(),
         amount: parseFloat(document.getElementById('card-amount').value),
