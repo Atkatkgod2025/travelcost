@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Travel Cash Tracker</title>
+  <title>Travel Cash & Card Tracker</title>
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <script src="https://cdn.tailwindcss.com"></script>
@@ -23,8 +23,8 @@
     <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
       <div class="px-4 py-3 flex items-center justify-between">
         <div class="flex items-center gap-2">
-          <span class="text-xl">💴</span>
-          <h1 class="font-bold text-lg tracking-tight text-slate-900">Travel Cash</h1>
+          <span class="text-xl" id="header-emoji">💴</span>
+          <h1 class="font-bold text-lg tracking-tight text-slate-900">Travel Ledger</h1>
         </div>
         <div class="flex items-center gap-2">
           <button onclick="exportCSV()" class="text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-1.5 rounded-lg active:scale-95 transition">
@@ -37,11 +37,23 @@
       </div>
 
       <!-- Country Switcher Bar -->
-      <div class="px-4 pb-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar" id="country-tabs"></div>
+      <div class="px-4 pb-2 flex items-center gap-2 overflow-x-auto no-scrollbar" id="country-tabs"></div>
+
+      <!-- Mode Switcher (Cash / Credit Card) -->
+      <div class="px-4 pb-2.5">
+        <div class="grid grid-cols-2 bg-slate-100 p-1 rounded-xl">
+          <button onclick="switchMode('cash')" id="mode-btn-cash" class="py-1.5 text-xs font-semibold rounded-lg transition">
+            💵 Cash (現金)
+          </button>
+          <button onclick="switchMode('card')" id="mode-btn-card" class="py-1.5 text-xs font-semibold rounded-lg transition">
+            💳 Credit Card (信用卡)
+          </button>
+        </div>
+      </div>
     </header>
 
-    <!-- Main Content -->
-    <main class="flex-1 p-4 space-y-4">
+    <!-- Main Content: CASH VIEW -->
+    <main id="view-cash" class="flex-1 p-4 space-y-4">
       <!-- Balance Summary Card -->
       <section class="bg-slate-900 text-white rounded-2xl p-4 shadow-sm">
         <div class="flex items-center justify-between mb-1">
@@ -88,15 +100,63 @@
       <!-- Transaction Ledger -->
       <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
-          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">流水帳明細</h2>
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">現金流水帳明細</h2>
           <span class="text-xs text-slate-400" id="tx-count">0 筆</span>
         </div>
         <div id="tx-list" class="divide-y divide-slate-100"></div>
       </section>
     </main>
+
+    <!-- Main Content: CREDIT CARD VIEW -->
+    <main id="view-card" class="hidden flex-1 p-4 space-y-4">
+      <!-- Credit Card Summary Card -->
+      <section class="bg-indigo-950 text-white rounded-2xl p-4 shadow-sm">
+        <div class="flex items-center justify-between mb-1">
+          <span class="text-xs text-indigo-200 font-medium" id="card-total-label">旅行相關信用卡總額</span>
+          <span class="text-xs text-indigo-300" id="card-currency-badge">JPY</span>
+        </div>
+        <div class="text-3xl font-bold tracking-tight mb-4" id="card-travel-total">¥0</div>
+
+        <div class="grid grid-cols-2 gap-2 pt-3 border-t border-indigo-800/80 text-xs">
+          <div>
+            <div class="text-indigo-300 mb-0.5">已勾選旅行項目</div>
+            <div class="font-semibold text-emerald-300" id="card-included-count">0 筆</div>
+          </div>
+          <div>
+            <div class="text-indigo-300 mb-0.5">不計入總額 (非旅行)</div>
+            <div class="font-semibold text-indigo-200" id="card-excluded-sum">¥0 (0 筆)</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Add Card Entry Button -->
+      <section>
+        <button onclick="openCardModal()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-xl shadow-sm active:scale-98 transition text-sm">
+          ＋ 記信用卡消費 (Add Card Expense)
+        </button>
+      </section>
+
+      <!-- Card Breakdown -->
+      <section class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+        <div class="flex items-center justify-between mb-2.5">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">按卡統計 (只計旅行相關)</h2>
+          <button onclick="clearCardFilter()" id="clear-card-filter-btn" class="hidden text-xs text-indigo-600 font-medium">顯示全部</button>
+        </div>
+        <div class="flex flex-wrap gap-2" id="card-stats"></div>
+      </section>
+
+      <!-- Credit Card List -->
+      <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">信用卡消費紀錄</h2>
+          <span class="text-xs text-slate-400" id="card-tx-count">0 筆</span>
+        </div>
+        <div id="card-tx-list" class="divide-y divide-slate-100"></div>
+      </section>
+    </main>
   </div>
 
-  <!-- Add Entry Modal -->
+  <!-- Add Cash Entry Modal -->
   <div id="entry-modal" class="fixed inset-0 bg-slate-900/50 hidden items-end sm:items-center justify-center z-50">
     <div class="bg-white w-full max-w-lg rounded-t-2xl sm:rounded-2xl p-5 space-y-4">
       <div class="flex items-center justify-between">
@@ -131,6 +191,52 @@
         </div>
         <div class="pt-2 flex gap-2">
           <button type="button" onclick="closeEntryModal()" class="flex-1 py-2.5 rounded-xl border border-slate-300 text-sm font-medium text-slate-700">取消</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold">儲存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Credit Card Entry Modal -->
+  <div id="card-modal" class="fixed inset-0 bg-slate-900/50 hidden items-end sm:items-center justify-center z-50">
+    <div class="bg-white w-full max-w-lg rounded-t-2xl sm:rounded-2xl p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-base text-slate-900">新增信用卡消費</h3>
+        <button onclick="closeCardModal()" class="text-slate-400 hover:text-slate-600 text-xl leading-none">&times;</button>
+      </div>
+      <form onsubmit="saveCardEntry(event)" class="space-y-3">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">日期 (Date)</label>
+            <input type="date" id="card-date" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">用邊張卡 (Card)</label>
+            <input type="text" id="card-name" list="saved-cards-list" placeholder="例如：HSBC Red" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <datalist id="saved-cards-list"></datalist>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">舖頭名 (Shop Name)</label>
+          <input type="text" id="card-shop" placeholder="例如：Uniqlo Ginza" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">項目名稱 (Item Name)</label>
+          <input type="text" id="card-item" placeholder="例如：Heattech + 襪" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1" id="card-amount-label">金額 (Amount)</label>
+          <input type="number" step="any" min="0.01" id="card-amount" placeholder="3980" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
+          <input type="checkbox" id="card-travel-related" checked class="w-4 h-4 text-indigo-600 rounded border-slate-300 focus:ring-indigo-500" />
+          <div>
+            <div class="text-xs font-semibold text-slate-800">同旅行有關 (計入 Total)</div>
+            <div class="text-[11px] text-slate-500">唔 Tick 嘅話會保留紀錄，但唔計落總數</div>
+          </div>
+        </label>
+        <div class="pt-2 flex gap-2">
+          <button type="button" onclick="closeCardModal()" class="flex-1 py-2.5 rounded-xl border border-slate-300 text-sm font-medium text-slate-700">取消</button>
           <button type="submit" class="flex-1 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold">儲存</button>
         </div>
       </form>
@@ -196,7 +302,9 @@
     const CAT_EMOJI = { Food: '🍜', Transport: '🚆', Sightseeing: '⛩️', Stamp: '📮', Others: '🛍️' };
 
     let state = loadState();
+    let currentMode = 'cash'; // 'cash' or 'card'
     let activeCategoryFilter = null;
+    let activeCardFilter = null;
 
     function defaultState() {
       return {
@@ -211,7 +319,8 @@
             bookForward: 0,
             transactions: [
               { id: 'demo1', date: '2026-12-20', type: 'expense', category: 'Food', description: 'curry chick@coco', amount: 5000 }
-            ]
+            ],
+            cardTransactions: []
           }
         ]
       };
@@ -222,7 +331,13 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (parsed && Array.isArray(parsed.countries) && parsed.countries.length > 0) return parsed;
+          if (parsed && Array.isArray(parsed.countries) && parsed.countries.length > 0) {
+            parsed.countries.forEach(c => {
+              if (!Array.isArray(c.transactions)) c.transactions = [];
+              if (!Array.isArray(c.cardTransactions)) c.cardTransactions = [];
+            });
+            return parsed;
+          }
         }
       } catch (e) {}
       return defaultState();
@@ -234,7 +349,9 @@
     }
 
     function getActiveCountry() {
-      return state.countries.find(c => c.id === state.activeId) || state.countries[0];
+      const c = state.countries.find(c => c.id === state.activeId) || state.countries[0];
+      if (!Array.isArray(c.cardTransactions)) c.cardTransactions = [];
+      return c;
     }
 
     function formatMoney(num, symbol) {
@@ -243,8 +360,33 @@
       return `${symbol}${formatted}`;
     }
 
+    function switchMode(mode) {
+      currentMode = mode;
+      render();
+    }
+
     function render() {
       const active = getActiveCountry();
+
+      // Mode toggle styles
+      const cashBtn = document.getElementById('mode-btn-cash');
+      const cardBtn = document.getElementById('mode-btn-card');
+      const viewCash = document.getElementById('view-cash');
+      const viewCard = document.getElementById('view-card');
+
+      if (currentMode === 'cash') {
+        cashBtn.className = 'py-1.5 text-xs font-semibold rounded-lg transition bg-white text-slate-900 shadow-sm';
+        cardBtn.className = 'py-1.5 text-xs font-semibold rounded-lg transition text-slate-500';
+        viewCash.classList.remove('hidden');
+        viewCard.classList.add('hidden');
+        document.getElementById('header-emoji').textContent = '💴';
+      } else {
+        cardBtn.className = 'py-1.5 text-xs font-semibold rounded-lg transition bg-white text-indigo-700 shadow-sm';
+        cashBtn.className = 'py-1.5 text-xs font-semibold rounded-lg transition text-slate-500';
+        viewCash.classList.add('hidden');
+        viewCard.classList.remove('hidden');
+        document.getElementById('header-emoji').textContent = '💳';
+      }
 
       // Render country tabs
       const tabsEl = document.getElementById('country-tabs');
@@ -255,7 +397,11 @@
         }">${c.emoji} ${c.name}</button>`;
       }).join('') + `<button onclick="openCountryModal()" class="shrink-0 text-xs font-semibold px-3 py-1.5 rounded-full border border-dashed border-slate-300 text-slate-600 hover:bg-slate-50">＋ 新增國家</button>`;
 
-      // Calculate totals
+      renderCashView(active);
+      renderCardView(active);
+    }
+
+    function renderCashView(active) {
       const cashIn = active.transactions.filter(t => t.type === 'cashin').reduce((s, t) => s + Number(t.amount), 0);
       const expense = active.transactions.filter(t => t.type === 'expense').reduce((s, t) => s + Number(t.amount), 0);
       const balance = (Number(active.bookForward) || 0) + cashIn - expense;
@@ -267,7 +413,6 @@
       document.getElementById('summary-in').textContent = formatMoney(cashIn, active.symbol);
       document.getElementById('summary-out').textContent = formatMoney(expense, active.symbol);
 
-      // Category stats
       const catEl = document.getElementById('category-stats');
       const clearBtn = document.getElementById('clear-filter-btn');
       clearBtn.classList.toggle('hidden', !activeCategoryFilter);
@@ -283,7 +428,6 @@
         </button>`;
       }).join('');
 
-      // Ledger sorted chronologically for running balance, displayed newest first
       const chronological = [...active.transactions].sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
       let running = Number(active.bookForward) || 0;
       const withBalance = chronological.map(t => {
@@ -299,7 +443,7 @@
       document.getElementById('tx-count').textContent = `${displayList.length} 筆`;
       const listEl = document.getElementById('tx-list');
       if (displayList.length === 0) {
-        listEl.innerHTML = `<div class="p-6 text-center text-xs text-slate-400">暫時未有紀錄</div>`;
+        listEl.innerHTML = `<div class="p-6 text-center text-xs text-slate-400">暫時未有現金紀錄</div>`;
         return;
       }
 
@@ -321,13 +465,88 @@
       }).join('');
     }
 
+    function renderCardView(active) {
+      const cards = active.cardTransactions || [];
+      const included = cards.filter(t => t.travelRelated);
+      const excluded = cards.filter(t => !t.travelRelated);
+
+      const travelTotal = included.reduce((s, t) => s + Number(t.amount), 0);
+      const excludedTotal = excluded.reduce((s, t) => s + Number(t.amount), 0);
+
+      document.getElementById('card-total-label').textContent = `${active.emoji} ${active.name} · 旅行相關信用卡總額`;
+      document.getElementById('card-currency-badge').textContent = active.currency;
+      document.getElementById('card-travel-total').textContent = formatMoney(travelTotal, active.symbol);
+      document.getElementById('card-included-count').textContent = `${included.length} 筆`;
+      document.getElementById('card-excluded-sum').textContent = `${formatMoney(excludedTotal, active.symbol)} (${excluded.length} 筆)`;
+
+      // Breakdown by card name (only counting travel-related)
+      const cardNames = [...new Set(cards.map(t => t.card).filter(Boolean))];
+      const statsEl = document.getElementById('card-stats');
+      document.getElementById('clear-card-filter-btn').classList.toggle('hidden', !activeCardFilter);
+
+      if (cardNames.length === 0) {
+        statsEl.innerHTML = `<span class="text-xs text-slate-400">未有信用卡紀錄</span>`;
+      } else {
+        statsEl.innerHTML = cardNames.map(name => {
+          const sum = cards.filter(t => t.card === name && t.travelRelated).reduce((s, t) => s + Number(t.amount), 0);
+          const selected = activeCardFilter === name;
+          return `<button onclick="toggleCardFilter('${escapeJs(name)}')" class="text-left px-3 py-2 rounded-xl border transition ${
+            selected ? 'bg-indigo-50 border-indigo-300' : 'bg-slate-50 border-slate-100 hover:border-slate-200'
+          }">
+            <div class="text-[11px] text-slate-500 mb-0.5">💳 ${escapeHtml(name)}</div>
+            <div class="text-xs font-bold text-slate-800">${formatMoney(sum, active.symbol)}</div>
+          </button>`;
+        }).join('');
+      }
+
+      // List
+      let displayList = [...cards].sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
+      if (activeCardFilter) {
+        displayList = displayList.filter(t => t.card === activeCardFilter);
+      }
+
+      document.getElementById('card-tx-count').textContent = `${displayList.length} 筆`;
+      const listEl = document.getElementById('card-tx-list');
+      if (displayList.length === 0) {
+        listEl.innerHTML = `<div class="p-6 text-center text-xs text-slate-400">暫時未有信用卡紀錄</div>`;
+        return;
+      }
+
+      listEl.innerHTML = displayList.map(t => {
+        const isRel = !!t.travelRelated;
+        return `<div class="px-4 py-3 flex items-center justify-between gap-3 ${isRel ? '' : 'bg-slate-50/70 opacity-75'}">
+          <div class="flex items-start gap-2.5 min-w-0">
+            <input type="checkbox" ${isRel ? 'checked' : ''} onchange="toggleCardTravelRelated('${t.id}')" class="mt-0.5 w-4 h-4 text-indigo-600 rounded border-slate-300 shrink-0" title="同旅行有關" />
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap mb-0.5">
+                <span class="text-xs font-semibold text-slate-900 truncate">${escapeHtml(t.shop)}</span>
+                <span class="text-[10px] px-1.5 py-0.5 rounded font-medium bg-indigo-50 text-indigo-700">${escapeHtml(t.card)}</span>
+                ${!isRel ? '<span class="text-[10px] px-1.5 py-0.5 rounded font-medium bg-slate-200 text-slate-600">不計入總額</span>' : ''}
+              </div>
+              <div class="text-[11px] text-slate-600 truncate">${escapeHtml(t.item)}</div>
+              <div class="text-[10px] text-slate-400">${t.date}</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="text-sm font-bold ${isRel ? 'text-slate-900' : 'text-slate-400 line-through'}">${formatMoney(t.amount, active.symbol)}</span>
+            <button onclick="deleteCardTx('${t.id}')" class="text-slate-300 hover:text-rose-500 text-base leading-none px-1">&times;</button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
     function escapeHtml(str) {
       return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function escapeJs(str) {
+      return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
     }
 
     function switchCountry(id) {
       state.activeId = id;
       activeCategoryFilter = null;
+      activeCardFilter = null;
       saveState();
     }
 
@@ -338,6 +557,16 @@
 
     function clearFilter() {
       activeCategoryFilter = null;
+      render();
+    }
+
+    function toggleCardFilter(cardName) {
+      activeCardFilter = activeCardFilter === cardName ? null : cardName;
+      render();
+    }
+
+    function clearCardFilter() {
+      activeCardFilter = null;
       render();
     }
 
@@ -352,6 +581,7 @@
       }
     }
 
+    // Cash Entry Modal
     function openEntryModal(type) {
       const active = getActiveCountry();
       document.getElementById('entry-type').value = type;
@@ -387,12 +617,69 @@
     }
 
     function deleteTx(id) {
-      if (!confirm('確定刪除此筆紀錄？')) return;
+      if (!confirm('確定刪除此筆現金紀錄？')) return;
       const active = getActiveCountry();
       active.transactions = active.transactions.filter(t => t.id !== id);
       saveState();
     }
 
+    // Credit Card Entry Modal
+    function openCardModal() {
+      const active = getActiveCountry();
+      document.getElementById('card-amount-label').textContent = `金額 (${active.currency})`;
+      document.getElementById('card-date').value = new Date().toISOString().split('T')[0];
+      document.getElementById('card-shop').value = '';
+      document.getElementById('card-item').value = '';
+      document.getElementById('card-amount').value = '';
+      document.getElementById('card-travel-related').checked = true;
+
+      // Populate datalist with previously used card names across all countries
+      const allCardNames = new Set();
+      state.countries.forEach(c => (c.cardTransactions || []).forEach(t => { if (t.card) allCardNames.add(t.card); }));
+      document.getElementById('saved-cards-list').innerHTML = [...allCardNames].map(n => `<option value="${escapeHtml(n)}"></option>`).join('');
+
+      document.getElementById('card-modal').classList.remove('hidden');
+      document.getElementById('card-modal').classList.add('flex');
+    }
+
+    function closeCardModal() {
+      document.getElementById('card-modal').classList.add('hidden');
+      document.getElementById('card-modal').classList.remove('flex');
+    }
+
+    function saveCardEntry(e) {
+      e.preventDefault();
+      const active = getActiveCountry();
+      active.cardTransactions.push({
+        id: 'cc_' + Date.now(),
+        date: document.getElementById('card-date').value,
+        card: document.getElementById('card-name').value.trim(),
+        shop: document.getElementById('card-shop').value.trim(),
+        item: document.getElementById('card-item').value.trim(),
+        amount: parseFloat(document.getElementById('card-amount').value),
+        travelRelated: document.getElementById('card-travel-related').checked
+      });
+      closeCardModal();
+      saveState();
+    }
+
+    function toggleCardTravelRelated(id) {
+      const active = getActiveCountry();
+      const item = active.cardTransactions.find(t => t.id === id);
+      if (item) {
+        item.travelRelated = !item.travelRelated;
+        saveState();
+      }
+    }
+
+    function deleteCardTx(id) {
+      if (!confirm('確定刪除此筆信用卡紀錄？')) return;
+      const active = getActiveCountry();
+      active.cardTransactions = active.cardTransactions.filter(t => t.id !== id);
+      saveState();
+    }
+
+    // Country Modal
     function openCountryModal() {
       document.getElementById('country-modal').classList.remove('hidden');
       document.getElementById('country-modal').classList.add('flex');
@@ -406,7 +693,7 @@
     function quickAddCountry(name, code, currency, symbol) {
       const emojiMap = { KR: '🇰🇷', TH: '🇹🇭', TW: '🇹🇼', GB: '🇬🇧', EU: '🇪🇺', US: '🇺🇸' };
       const id = 'c_' + code.toLowerCase() + '_' + Date.now();
-      state.countries.push({ id, name, emoji: emojiMap[code] || '🌍', currency, symbol, bookForward: 0, transactions: [] });
+      state.countries.push({ id, name, emoji: emojiMap[code] || '🌍', currency, symbol, bookForward: 0, transactions: [], cardTransactions: [] });
       state.activeId = id;
       closeCountryModal();
       saveState();
@@ -419,40 +706,66 @@
       const currency = document.getElementById('new-country-code').value.trim().toUpperCase();
       const symbol = document.getElementById('new-country-symbol').value.trim();
       const id = 'c_' + Date.now();
-      state.countries.push({ id, name, emoji, currency, symbol, bookForward: 0, transactions: [] });
+      state.countries.push({ id, name, emoji, currency, symbol, bookForward: 0, transactions: [], cardTransactions: [] });
       state.activeId = id;
       closeCountryModal();
       saveState();
     }
 
+    // Export CSV (matches active mode)
     function exportCSV() {
       const active = getActiveCountry();
-      const chronological = [...active.transactions].sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
-      let running = Number(active.bookForward) || 0;
-      const rows = [['Date', 'Category', 'Description', 'Cash In', 'Expense', 'Running Balance']];
-      rows.push(['', 'Book Forward', 'Opening Balance', '', '', running]);
-      chronological.forEach(t => {
-        const isIn = t.type === 'cashin';
-        running += isIn ? Number(t.amount) : -Number(t.amount);
-        rows.push([
-          t.date,
-          isIn ? 'Cash In' : t.category,
-          `"${String(t.description).replace(/"/g, '""')}"`,
-          isIn ? t.amount : '',
-          isIn ? '' : t.amount,
-          running
-        ]);
-      });
+      let rows = [];
+      let filename = '';
+
+      if (currentMode === 'cash') {
+        const chronological = [...active.transactions].sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
+        let running = Number(active.bookForward) || 0;
+        rows = [['Date', 'Category', 'Description', 'Cash In', 'Expense', 'Running Balance']];
+        rows.push(['', 'Book Forward', 'Opening Balance', '', '', running]);
+        chronological.forEach(t => {
+          const isIn = t.type === 'cashin';
+          running += isIn ? Number(t.amount) : -Number(t.amount);
+          rows.push([
+            t.date,
+            isIn ? 'Cash In' : t.category,
+            `"${String(t.description).replace(/"/g, '""')}"`,
+            isIn ? t.amount : '',
+            isIn ? '' : t.amount,
+            running
+          ]);
+        });
+        filename = `cash_ledger_${active.name}_${active.currency}.csv`;
+      } else {
+        const sorted = [...(active.cardTransactions || [])].sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
+        rows = [['Date', 'Card', 'Shop Name', 'Item Name', 'Amount', 'Travel Related']];
+        let total = 0;
+        sorted.forEach(t => {
+          if (t.travelRelated) total += Number(t.amount);
+          rows.push([
+            t.date,
+            `"${String(t.card).replace(/"/g, '""')}"`,
+            `"${String(t.shop).replace(/"/g, '""')}"`,
+            `"${String(t.item).replace(/"/g, '""')}"`,
+            t.amount,
+            t.travelRelated ? 'Yes' : 'No'
+          ]);
+        });
+        rows.push(['', '', '', 'Travel Related Total', total, '']);
+        filename = `credit_card_${active.name}_${active.currency}.csv`;
+      }
+
       const csv = '\uFEFF' + rows.map(r => r.join(',')).join('\n');
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `cash_ledger_${active.name}_${active.currency}.csv`;
+      a.download = filename;
       a.click();
       URL.revokeObjectURL(url);
     }
 
+    // Backup / Sync Modal
     function openBackupModal() {
       document.getElementById('sync-textarea').value = JSON.stringify(state);
       document.getElementById('backup-modal').classList.remove('hidden');
@@ -469,7 +782,7 @@
       ta.value = JSON.stringify(state);
       ta.select();
       navigator.clipboard?.writeText(ta.value);
-      alert('已複製全部國家資料！');
+      alert('已複製全部國家 (Cash + Credit Card) 資料！');
     }
 
     function importBackupCode() {
