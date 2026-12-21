@@ -1,973 +1,491 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="zh-HK">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ascentium | 24-Hour M&A Offshore SPV Entities — Hong Kong</title>
-    <meta name="description" content="Responsive BVI & Cayman incorporations, director appointments, and Certificates of Incumbency in as fast as 24 hours for Hong Kong M&A counsel and PE deal teams.">
-    
-    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Plus Jakarta Sans', 'sans-serif'],
-                    },
-                    colors: {
-                        emeraldDeep: '#062B2B',
-                        tealDark: '#0A3A3A',
-                        tealMid: '#114E4E',
-                        signalOrange: '#F25C05',
-                        signalOrangeHover: '#D94E00',
-                        champagneGold: '#D4AF37',
-                        softSlate: '#F8FAFC',
-                    },
-                    boxShadow: {
-                        'institutional': '0 20px 50px -12px rgba(6, 43, 43, 0.14)',
-                        'glow-orange': '0 10px 30px -5px rgba(242, 92, 5, 0.45)',
-                    }
-                }
-            }
-        }
-    </script>
-
-    <style>
-        /* Custom subtle animations and atmospheric skyline overlay */
-        .hero-bg-layer {
-            background-color: #062B2B;
-            background-image: 
-                radial-gradient(circle at 82% 28%, rgba(242, 92, 5, 0.18) 0%, transparent 45%),
-                radial-gradient(circle at 18% 75%, rgba(17, 78, 78, 0.65) 0%, transparent 55%),
-                linear-gradient(105deg, rgba(6, 43, 43, 0.96) 0%, rgba(6, 43, 43, 0.88) 52%, rgba(10, 58, 58, 0.72) 100%),
-                url('https://images.unsplash.com/photo-1536599018102-9f803c140fc1?auto=format&fit=crop&w=2000&q=80');
-            background-size: cover;
-            background-position: center right;
-        }
-
-        .glass-panel {
-            background: rgba(10, 58, 58, 0.55);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-        }
-
-        .subtle-grid {
-            background-size: 40px 40px;
-            background-image: 
-                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-        }
-
-        /* Pulse dot for live HK Deal Desk indicator */
-        @keyframes pulse-ring {
-            0% { transform: scale(0.8); opacity: 0.8; }
-            100% { transform: scale(2.2); opacity: 0; }
-        }
-        .live-dot::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            border-radius: 9999px;
-            background-color: #22c55e;
-            animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Travel Cash Tracker</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: #f4f5f7;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
 </head>
-<body class="bg-white text-slate-900 antialiased selection:bg-signalOrange selection:text-white">
-
-    <!-- =====================================================================
-         1. MINIMALIST STICKY TOP NAVIGATION
-    ====================================================================== -->
-    <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-emeraldDeep/90 backdrop-blur-md border-b border-white/10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <!-- Brand Logo -->
-            <a href="#" class="flex items-center gap-3 group focus:outline-none">
-                <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-signalOrange to-amber-500 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
-                    <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M12 2L2 19h20L12 2z"></path>
-                        <path d="M12 9v5"></path>
-                    </svg>
-                </div>
-                <div class="flex flex-col">
-                    <span class="font-display font-bold text-xl tracking-tight text-white leading-none">Ascentium</span>
-                    <span class="text-[10px] uppercase tracking-[0.2em] text-teal-200/70 font-medium mt-1">Corporate &amp; Fund Services</span>
-                </div>
-            </a>
-
-            <!-- Desktop Anchor Navigation -->
-            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-teal-100/85">
-                <a href="#audience-solutions" class="hover:text-white transition-colors py-2">Who We Serve</a>
-                <a href="#deliverables" class="hover:text-white transition-colors py-2">24-Hour Deliverables</a>
-                <a href="#fast-track-process" class="hover:text-white transition-colors py-2">How It Works</a>
-            </nav>
-
-            <!-- Sticky Action CTA -->
-            <div class="flex items-center gap-3">
-                <div class="hidden lg:flex items-center gap-2 text-xs text-teal-200/80 bg-white/5 px-3 py-1.5 rounded-full border border-white/10">
-                    <span class="relative flex h-2 w-2 live-dot">
-                        <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
-                    </span>
-                    <span>HK Deal Desk Active</span>
-                </div>
-                <a href="#fast-track-form" onclick="focusLeadForm()" class="inline-flex items-center gap-2 bg-signalOrange hover:bg-signalOrangeHover text-white font-semibold text-sm px-5 py-2.5 rounded-lg shadow-glow-orange transition-all duration-200 hover:-translate-y-0.5">
-                    <span>Get on the Fast Track</span>
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 5l7 7-7 7M5 5l7 7-7 7" />
-                    </svg>
-                </a>
-            </div>
+<body class="text-slate-800 pb-20">
+  <div id="app" class="max-w-lg mx-auto min-h-screen flex flex-col">
+    <!-- Top Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+      <div class="px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">💴</span>
+          <h1 class="font-bold text-lg tracking-tight text-slate-900">Travel Cash</h1>
         </div>
+        <div class="flex items-center gap-2">
+          <button onclick="exportCSV()" class="text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-1.5 rounded-lg active:scale-95 transition">
+            匯出 Excel
+          </button>
+          <button onclick="openBackupModal()" class="text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200 px-2.5 py-1.5 rounded-lg active:scale-95 transition">
+            備份/同步
+          </button>
+        </div>
+      </div>
+
+      <!-- Country Switcher Bar -->
+      <div class="px-4 pb-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar" id="country-tabs"></div>
     </header>
 
-    <!-- =====================================================================
-         2. HERO SECTION (ABOVE THE FOLD)
-    ====================================================================== -->
-    <section class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 hero-bg-layer text-white overflow-hidden">
-        <div class="absolute inset-0 subtle-grid pointer-events-none"></div>
-        
-        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid lg:grid-cols-12 gap-12 items-center">
-                
-                <!-- Left Column: Campaign Core Messaging -->
-                <div class="lg:col-span-7 space-y-7">
-                    <!-- Eyebrow Badge -->
-                    <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm">
-                        <span class="w-2 h-2 rounded-full bg-signalOrange"></span>
-                        <span class="text-xs font-semibold tracking-wider uppercase text-teal-100">
-                            For Hong Kong M&amp;A Counsel &amp; PE Deal Teams
-                        </span>
-                    </div>
-
-                    <!-- Primary Headline -->
-                    <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-[54px] leading-[1.12] tracking-tight text-white">
-                        Keep Your M&amp;A Timeline Moving.
-                        <span class="block text-signalOrange mt-2">24-Hour Offshore SPV Entities.</span>
-                    </h1>
-
-                    <!-- Sub-Headline -->
-                    <p class="text-lg sm:text-xl text-teal-100/90 leading-relaxed max-w-2xl font-light">
-                        Responsive BVI &amp; Cayman incorporations, director appointments, and Certificates of Incumbency—engineered to keep pace with cross-border deal execution.
-                    </p>
-
-                    <!-- Primary & Secondary CTAs -->
-                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
-                        <a href="#fast-track-form" onclick="focusLeadForm()" class="inline-flex items-center justify-center gap-2.5 bg-signalOrange hover:bg-signalOrangeHover text-white font-semibold text-base px-7 py-4 rounded-xl shadow-glow-orange transition-all duration-200 hover:-translate-y-0.5">
-                            <span>Get on the Fast Track</span>
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 5l7 7-7 7M5 5l7 7-7 7" />
-                            </svg>
-                        </a>
-                        <a href="#deliverables" class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl border border-white/25 hover:border-white/50 bg-white/5 hover:bg-white/10 text-white font-medium text-base transition-all">
-                            <span>Explore 24-Hour Deliverables</span>
-                            <svg class="w-4 h-4 text-teal-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                            </svg>
-                        </a>
-                    </div>
-
-                    <!-- Micro-assurance -->
-                    <p class="text-xs text-teal-200/70 flex items-center gap-2 pt-1">
-                        <svg class="w-4 h-4 text-amber-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                        </svg>
-                        <span>Direct Hong Kong execution team · Strictly confidential transaction handling</span>
-                    </p>
-                </div>
-
-                <!-- Right Column: Executive Deal Readiness Snapshot Card -->
-                <div class="lg:col-span-5">
-                    <div class="glass-panel rounded-2xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
-                        <div class="absolute top-0 right-0 w-32 h-32 bg-signalOrange/15 rounded-full blur-2xl -mr-10 -mt-10"></div>
-                        
-                        <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
-                            <div>
-                                <span class="text-[11px] font-semibold uppercase tracking-widest text-amber-300">Transaction Fast Track</span>
-                                <h2 class="font-display font-bold text-lg text-white mt-0.5">Closing Checklist Readiness</h2>
-                            </div>
-                            <span class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-semibold">
-                                &le; 24 Hours*
-                            </span>
-                        </div>
-
-                        <div class="space-y-4">
-                            <div class="flex items-start gap-3.5 p-3.5 rounded-xl bg-white/5 border border-white/10">
-                                <div class="w-8 h-8 rounded-lg bg-signalOrange/20 text-signalOrange flex items-center justify-center shrink-0 mt-0.5">
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7" />
-                                    </svg>
-                                </div>
-                                <div>
-                                    <h3 class="text-sm font-semibold text-white">BVI &amp; Cayman SPV Incorporation</h3>
-                                    <p class="text-xs text-teal-200/80 mt-0.5">Certificate of Incorporation &amp; Memorandum &amp; Articles ready for signing.</p>
-                                </div>
-                            </div>
-
-                            <div class="flex items-start gap-3.5 p-3.5 rounded-xl bg-white/5 border border-white/10">
-                                <div class="w-8 h-8 rounded-lg bg-signalOrange/20 text-signalOrange flex items-center justify-center shrink-0 mt-0.5">
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7" />
-                                    </svg>
-                                </div>
-                                <div>
-                                    <h3 class="text-sm font-semibold text-white">First Director Appointments &amp; Registers</h3>
-                                    <p class="text-xs text-teal-200/80 mt-0.5">Immediate Register of Directors, Members &amp; subscriber share issuance.</p>
-                                </div>
-                            </div>
-
-                            <div class="flex items-start gap-3.5 p-3.5 rounded-xl bg-white/5 border border-white/10">
-                                <div class="w-8 h-8 rounded-lg bg-signalOrange/20 text-signalOrange flex items-center justify-center shrink-0 mt-0.5">
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7" />
-                                    </svg>
-                                </div>
-                                <div>
-                                    <h3 class="text-sm font-semibold text-white">Certificate of Incumbency (COI)</h3>
-                                    <p class="text-xs text-teal-200/80 mt-0.5">Expedited issuance to satisfy counterparty CPs &amp; KYC checks.</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="mt-6 pt-5 border-t border-white/10 flex items-center justify-between text-xs text-teal-200/80">
-                            <span>Aligned with HK closing hours</span>
-                            <a href="#fast-track-form" onclick="focusLeadForm()" class="text-signalOrange hover:text-amber-400 font-semibold inline-flex items-center gap-1 transition-colors">
-                                Request Priority Setup &rarr;
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Trust Indicators / Key Metrics Bar -->
-            <div class="mt-16 pt-10 border-t border-white/15 grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
-                <div class="flex items-start gap-3.5">
-                    <div class="w-10 h-10 rounded-xl bg-white/10 border border-white/10 flex items-center justify-center text-signalOrange shrink-0">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                        </svg>
-                    </div>
-                    <div>
-                        <div class="font-display font-bold text-lg sm:text-xl text-white">As Fast As 24 Hours</div>
-                        <div class="text-xs sm:text-sm text-teal-200/75 mt-0.5">Accelerated Turnaround</div>
-                    </div>
-                </div>
-
-                <div class="flex items-start gap-3.5">
-                    <div class="w-10 h-10 rounded-xl bg-white/10 border border-white/10 flex items-center justify-center text-amber-400 shrink-0">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                        </svg>
-                    </div>
-                    <div>
-                        <div class="font-display font-bold text-lg sm:text-xl text-white">BVI &amp; Cayman</div>
-                        <div class="text-xs sm:text-sm text-teal-200/75 mt-0.5">Core Offshore Jurisdictions</div>
-                    </div>
-                </div>
-
-                <div class="flex items-start gap-3.5">
-                    <div class="w-10 h-10 rounded-xl bg-white/10 border border-white/10 flex items-center justify-center text-emerald-400 shrink-0">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                        </svg>
-                    </div>
-                    <div>
-                        <div class="font-display font-bold text-lg sm:text-xl text-white">Hong Kong Timezone</div>
-                        <div class="text-xs sm:text-sm text-teal-200/75 mt-0.5">Dedicated Local Deal Desk</div>
-                    </div>
-                </div>
-
-                <div class="flex items-start gap-3.5">
-                    <div class="w-10 h-10 rounded-xl bg-white/10 border border-white/10 flex items-center justify-center text-sky-300 shrink-0">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                        </svg>
-                    </div>
-                    <div>
-                        <div class="font-display font-bold text-lg sm:text-xl text-white">Smart Onboarding</div>
-                        <div class="text-xs sm:text-sm text-teal-200/75 mt-0.5">Streamlined Digital KYC</div>
-                    </div>
-                </div>
-            </div>
+    <!-- Main Content -->
+    <main class="flex-1 p-4 space-y-4">
+      <!-- Balance Summary Card -->
+      <section class="bg-slate-900 text-white rounded-2xl p-4 shadow-sm">
+        <div class="flex items-center justify-between mb-1">
+          <span class="text-xs text-slate-300 font-medium" id="balance-label">目前剩餘現金</span>
+          <span class="text-xs text-slate-400" id="currency-badge">JPY</span>
         </div>
-    </section>
+        <div class="text-3xl font-bold tracking-tight mb-4" id="current-balance">¥0</div>
 
-    <!-- =====================================================================
-         3. AUDIENCE-TAILORED VALUE PROPOSITION (INTERACTIVE TOGGLE)
-         Aligned with Variant A (Law Firms) & Variant B (PE Funds)
-    ====================================================================== -->
-    <section id="audience-solutions" class="py-20 lg:py-28 bg-softSlate border-b border-slate-200/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="max-w-3xl mx-auto text-center">
-                <span class="text-xs font-bold uppercase tracking-[0.2em] text-signalOrange">Tailored Deal Support</span>
-                <h2 class="font-display font-bold text-3xl sm:text-4xl text-emeraldDeep mt-3 tracking-tight">
-                    Built for the Pace of Transactional Legal Teams
-                </h2>
-                <p class="text-slate-600 text-base sm:text-lg mt-4 leading-relaxed">
-                    Whether you are advising on a time-sensitive cross-border acquisition or structuring an offshore investment vehicle, select your team profile below.
-                </p>
-
-                <!-- Interactive Audience Switcher -->
-                <div class="mt-8 inline-flex p-1.5 rounded-2xl bg-slate-200/80 border border-slate-300/60 shadow-inner">
-                    <button id="tab-law" onclick="switchAudience('law')" class="px-5 sm:px-7 py-3 rounded-xl text-sm font-semibold transition-all duration-200 bg-emeraldDeep text-white shadow-md">
-                        Law Firms &amp; External Counsel
-                    </button>
-                    <button id="tab-pe" onclick="switchAudience('pe')" class="px-5 sm:px-7 py-3 rounded-xl text-sm font-semibold transition-all duration-200 text-slate-700 hover:text-emeraldDeep">
-                        Private Equity &amp; VC Legal Teams
-                    </button>
-                </div>
-            </div>
-
-            <!-- Dynamic Content Card -->
-            <div class="mt-12 bg-white rounded-3xl border border-slate-200/90 shadow-institutional overflow-hidden">
-                <!-- Variant A: Law Firms & External Counsel -->
-                <div id="panel-law" class="grid lg:grid-cols-12 transition-opacity duration-300">
-                    <div class="lg:col-span-7 p-8 sm:p-12 flex flex-col justify-between">
-                        <div>
-                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emeraldDeep/5 text-emeraldDeep text-xs font-semibold mb-5">
-                                <span class="w-1.5 h-1.5 rounded-full bg-signalOrange"></span>
-                                Partnership &amp; Responsiveness for M&amp;A Counsel
-                            </div>
-                            <h3 class="font-display font-bold text-2xl sm:text-3xl text-emeraldDeep leading-snug">
-                                Zero-friction execution that protects your deal timeline and client relationship.
-                            </h3>
-                            <p class="text-slate-600 mt-4 leading-relaxed">
-                                M&amp;A transactions move on tight deadlines. When partners, senior counsel, and associates are coordinating closing checklists, you need a corporate services partner who responds immediately in Hong Kong hours and delivers error-free offshore filings without chasing.
-                            </p>
-
-                            <div class="grid sm:grid-cols-2 gap-5 mt-8">
-                                <div class="p-4 rounded-2xl bg-softSlate border border-slate-200/70">
-                                    <div class="font-semibold text-emeraldDeep text-sm flex items-center gap-2">
-                                        <svg class="w-4 h-4 text-signalOrange shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M5 13l4 4L19 7"/></svg>
-                                        Closing Checklist Alignment
-                                    </div>
-                                    <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-                                        Direct coordination with Associates &amp; Counsel to sequence incorporations, resolutions, and COIs ahead of signing.
-                                    </p>
-                                </div>
-                                <div class="p-4 rounded-2xl bg-softSlate border border-slate-200/70">
-                                    <div class="font-semibold text-emeraldDeep text-sm flex items-center gap-2">
-                                        <svg class="w-4 h-4 text-signalOrange shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M5 13l4 4L19 7"/></svg>
-                                        Same-Day HK Escalation
-                                    </div>
-                                    <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-                                        No overnight timezone lag—your Hong Kong deal desk manages BVI &amp; Cayman registry filings in real time.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="mt-8 pt-6 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
-                            <span class="text-xs font-medium text-slate-500">Trusted by Corporate &amp; M&amp;A practices across Hong Kong SAR</span>
-                            <a href="#fast-track-form" onclick="selectRolePreset('Law Firm Counsel / Associate')" class="inline-flex items-center gap-2 text-sm font-bold text-signalOrange hover:text-signalOrangeHover transition-colors">
-                                Connect with Our Law Firm Desk &rarr;
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="lg:col-span-5 bg-emeraldDeep text-white p-8 sm:p-12 flex flex-col justify-between relative overflow-hidden">
-                        <div class="absolute -bottom-16 -right-16 w-56 h-56 rounded-full bg-signalOrange/15 blur-2xl"></div>
-                        <div>
-                            <span class="text-xs uppercase tracking-widest text-amber-300 font-semibold">Law Firm Advantage</span>
-                            <h4 class="font-display font-bold text-xl mt-2">Built for Deal Execution Teams</h4>
-                            <ul class="mt-6 space-y-4 text-sm text-teal-100/90">
-                                <li class="flex items-start gap-3">
-                                    <span class="w-5 h-5 rounded-full bg-signalOrange/20 text-signalOrange flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">1</span>
-                                    <span>Dedicated single point of contact from initial name check through post-closing registers.</span>
-                                </li>
-                                <li class="flex items-start gap-3">
-                                    <span class="w-5 h-5 rounded-full bg-signalOrange/20 text-signalOrange flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">2</span>
-                                    <span>Pre-vetted statutory templates tailored for cross-border M&amp;A SPVs and joint ventures.</span>
-                                </li>
-                                <li class="flex items-start gap-3">
-                                    <span class="w-5 h-5 rounded-full bg-signalOrange/20 text-signalOrange flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">3</span>
-                                    <span>Transparent, predictable deal-speed fee structures for urgent transactions.</span>
-                                </li>
-                            </ul>
-                        </div>
-                        <div class="mt-8 p-4 rounded-xl bg-white/10 border border-white/10">
-                            <p class="text-xs italic text-teal-100">
-                                “When a client instructs an offshore acquisition vehicle 48 hours before signing, Ascentium’s HK desk turns around BVI and Cayman deliverables without friction.”
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Variant B: Private Equity & VC Legal Teams -->
-                <div id="panel-pe" class="hidden grid lg:grid-cols-12 transition-opacity duration-300">
-                    <div class="lg:col-span-7 p-8 sm:p-12 flex flex-col justify-between">
-                        <div>
-                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emeraldDeep/5 text-emeraldDeep text-xs font-semibold mb-5">
-                                <span class="w-1.5 h-1.5 rounded-full bg-signalOrange"></span>
-                                End-to-End Structuring Capabilities for PE / VC Funds
-                            </div>
-                            <h3 class="font-display font-bold text-2xl sm:text-3xl text-emeraldDeep leading-snug">
-                                Stay one step ahead on your next M&amp;A acquisition, co-investment, or exit.
-                            </h3>
-                            <p class="text-slate-600 mt-4 leading-relaxed">
-                                In-house General Counsel, Investment Counsel, and Fund Counsel need institutional-grade offshore holding structures deployed rapidly—backed by seamless ongoing governance, registered office, and compliance continuity.
-                            </p>
-
-                            <div class="grid sm:grid-cols-2 gap-5 mt-8">
-                                <div class="p-4 rounded-2xl bg-softSlate border border-slate-200/70">
-                                    <div class="font-semibold text-emeraldDeep text-sm flex items-center gap-2">
-                                        <svg class="w-4 h-4 text-signalOrange shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M5 13l4 4L19 7"/></svg>
-                                        Multi-Tier Deal Structuring
-                                    </div>
-                                    <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-                                        Rapid deployment of Cayman &amp; BVI HoldCos, BidCos, and management equity SPVs in as fast as 24 hours.
-                                    </p>
-                                </div>
-                                <div class="p-4 rounded-2xl bg-softSlate border border-slate-200/70">
-                                    <div class="font-semibold text-emeraldDeep text-sm flex items-center gap-2">
-                                        <svg class="w-4 h-4 text-signalOrange shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M5 13l4 4L19 7"/></svg>
-                                        Streamlined Repeat-Fund KYC
-                                    </div>
-                                    <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-                                        Smart digital onboarding built to eliminate repetitive CDD friction for established PE sponsors.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="mt-8 pt-6 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
-                            <span class="text-xs font-medium text-slate-500">Supporting Buyout, Growth &amp; Venture Legal Teams across APAC</span>
-                            <a href="#fast-track-form" onclick="selectRolePreset('In-House PE / VC Legal Counsel')" class="inline-flex items-center gap-2 text-sm font-bold text-signalOrange hover:text-signalOrangeHover transition-colors">
-                                Connect with Our PE Solutions Team &rarr;
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="lg:col-span-5 bg-tealDark text-white p-8 sm:p-12 flex flex-col justify-between relative overflow-hidden">
-                        <div class="absolute -bottom-16 -right-16 w-56 h-56 rounded-full bg-amber-400/15 blur-2xl"></div>
-                        <div>
-                            <span class="text-xs uppercase tracking-widest text-amber-300 font-semibold">PE &amp; Fund Advantage</span>
-                            <h4 class="font-display font-bold text-xl mt-2">Lifecycle Corporate Governance</h4>
-                            <ul class="mt-6 space-y-4 text-sm text-teal-100/90">
-                                <li class="flex items-start gap-3">
-                                    <span class="w-5 h-5 rounded-full bg-signalOrange/20 text-signalOrange flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">1</span>
-                                    <span>24-hour entity formation paired with immediate director appointments &amp; share allotments.</span>
-                                </li>
-                                <li class="flex items-start gap-3">
-                                    <span class="w-5 h-5 rounded-full bg-signalOrange/20 text-signalOrange flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">2</span>
-                                    <span>Seamless transition from deal closing into ongoing statutory administration and Economic Substance compliance.</span>
-                                </li>
-                                <li class="flex items-start gap-3">
-                                    <span class="w-5 h-5 rounded-full bg-signalOrange/20 text-signalOrange flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">3</span>
-                                    <span>Coordinated support alongside your external Hong Kong and offshore legal counsel.</span>
-                                </li>
-                            </ul>
-                        </div>
-                        <div class="mt-8 p-4 rounded-xl bg-white/10 border border-white/10">
-                            <p class="text-xs italic text-teal-100">
-                                “From initial bid vehicle setup to exit-ready Certificates of Incumbency, Ascentium keeps our portfolio transactions moving at institutional speed.”
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <div class="grid grid-cols-3 gap-2 pt-3 border-t border-slate-700/80 text-xs">
+          <div onclick="editBookForward()" class="cursor-pointer active:opacity-75">
+            <div class="text-slate-400 mb-0.5">Book Forward ✎</div>
+            <div class="font-semibold text-slate-100" id="summary-bf">¥0</div>
+          </div>
+          <div>
+            <div class="text-slate-400 mb-0.5">Cash In (唱錢)</div>
+            <div class="font-semibold text-emerald-400" id="summary-in">¥0</div>
+          </div>
+          <div>
+            <div class="text-slate-400 mb-0.5">Total Expense</div>
+            <div class="font-semibold text-rose-400" id="summary-out">¥0</div>
+          </div>
         </div>
-    </section>
+      </section>
 
-    <!-- =====================================================================
-         4. CORE 24-HOUR DELIVERABLES GRID
-    ====================================================================== -->
-    <section id="deliverables" class="py-20 lg:py-28 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
-                <div class="max-w-2xl">
-                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-signalOrange">Core Capabilities</span>
-                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-emeraldDeep mt-3 tracking-tight">
-                        24-Hour Transaction Deliverables
-                    </h2>
-                    <p class="text-slate-600 text-base sm:text-lg mt-3">
-                        Everything your deal team requires to satisfy conditions precedent, onboard counterparties, and close on schedule.
-                    </p>
-                </div>
-                <a href="#fast-track-form" onclick="focusLeadForm()" class="inline-flex items-center gap-2 text-sm font-bold text-emeraldDeep hover:text-signalOrange transition-colors shrink-0">
-                    <span>Initiate Fast-Track Request</span>
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-                </a>
-            </div>
+      <!-- Action Buttons -->
+      <section class="grid grid-cols-2 gap-2.5">
+        <button onclick="openEntryModal('expense')" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-xl shadow-sm active:scale-98 transition text-sm">
+          ＋ 記支出 (Expense)
+        </button>
+        <button onclick="openEntryModal('cashin')" class="bg-white border border-slate-300 text-slate-800 font-semibold py-3 rounded-xl shadow-sm active:scale-98 transition text-sm">
+          ＋ 唱錢 (Cash In)
+        </button>
+      </section>
 
-            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-                <!-- Card 1 -->
-                <div class="group p-7 rounded-2xl bg-softSlate hover:bg-emeraldDeep border border-slate-200/90 hover:border-emeraldDeep transition-all duration-300 flex flex-col justify-between shadow-sm hover:shadow-institutional">
-                    <div>
-                        <div class="w-12 h-12 rounded-xl bg-emeraldDeep group-hover:bg-signalOrange text-white flex items-center justify-center transition-colors duration-300">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
-                            </svg>
-                        </div>
-                        <h3 class="font-display font-bold text-xl text-emeraldDeep group-hover:text-white mt-6 transition-colors">
-                            BVI &amp; Cayman SPV Incorporations
-                        </h3>
-                        <p class="text-sm text-slate-600 group-hover:text-teal-100/85 mt-3 leading-relaxed transition-colors">
-                            Rapid entity formation tailored for M&amp;A acquisitions, joint ventures, co-investments, and multi-tier holding structures.
-                        </p>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-slate-200/80 group-hover:border-white/15 flex items-center justify-between text-xs font-semibold text-emeraldDeep group-hover:text-amber-300">
-                        <span>BVI BC &amp; Cayman Exempted</span>
-                        <span>24h Target</span>
-                    </div>
-                </div>
-
-                <!-- Card 2 -->
-                <div class="group p-7 rounded-2xl bg-softSlate hover:bg-emeraldDeep border border-slate-200/90 hover:border-emeraldDeep transition-all duration-300 flex flex-col justify-between shadow-sm hover:shadow-institutional">
-                    <div>
-                        <div class="w-12 h-12 rounded-xl bg-emeraldDeep group-hover:bg-signalOrange text-white flex items-center justify-center transition-colors duration-300">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
-                            </svg>
-                        </div>
-                        <h3 class="font-display font-bold text-xl text-emeraldDeep group-hover:text-white mt-6 transition-colors">
-                            Director Appointments &amp; Registers
-                        </h3>
-                        <p class="text-sm text-slate-600 group-hover:text-teal-100/85 mt-3 leading-relaxed transition-colors">
-                            Immediate execution of first board appointments, subscriber share transfers, statutory register updates, and registry filings.
-                        </p>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-slate-200/80 group-hover:border-white/15 flex items-center justify-between text-xs font-semibold text-emeraldDeep group-hover:text-amber-300">
-                        <span>ROD / ROM / ROC Ready</span>
-                        <span>Same-Day</span>
-                    </div>
-                </div>
-
-                <!-- Card 3 -->
-                <div class="group p-7 rounded-2xl bg-softSlate hover:bg-emeraldDeep border border-slate-200/90 hover:border-emeraldDeep transition-all duration-300 flex flex-col justify-between shadow-sm hover:shadow-institutional">
-                    <div>
-                        <div class="w-12 h-12 rounded-xl bg-emeraldDeep group-hover:bg-signalOrange text-white flex items-center justify-center transition-colors duration-300">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
-                            </svg>
-                        </div>
-                        <h3 class="font-display font-bold text-xl text-emeraldDeep group-hover:text-white mt-6 transition-colors">
-                            Certificates of Incumbency &amp; Good Standing
-                        </h3>
-                        <p class="text-sm text-slate-600 group-hover:text-teal-100/85 mt-3 leading-relaxed transition-colors">
-                            Expedited issuance and certified copies to satisfy closing conditions precedent (CPs), legal opinions, and banking onboarding.
-                        </p>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-slate-200/80 group-hover:border-white/15 flex items-center justify-between text-xs font-semibold text-emeraldDeep group-hover:text-amber-300">
-                        <span>CP &amp; Banking Compliant</span>
-                        <span>Expedited</span>
-                    </div>
-                </div>
-
-                <!-- Card 4 -->
-                <div class="group p-7 rounded-2xl bg-softSlate hover:bg-emeraldDeep border border-slate-200/90 hover:border-emeraldDeep transition-all duration-300 flex flex-col justify-between shadow-sm hover:shadow-institutional">
-                    <div>
-                        <div class="w-12 h-12 rounded-xl bg-emeraldDeep group-hover:bg-signalOrange text-white flex items-center justify-center transition-colors duration-300">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 10V3L4 14h7v7l9-11h-7z" />
-                            </svg>
-                        </div>
-                        <h3 class="font-display font-bold text-xl text-emeraldDeep group-hover:text-white mt-6 transition-colors">
-                            Smart Digital Onboarding
-                        </h3>
-                        <p class="text-sm text-slate-600 group-hover:text-teal-100/85 mt-3 leading-relaxed transition-colors">
-                            Streamlined KYC/CDD intake designed specifically for institutional deal teams to eliminate administrative bottlenecks.
-                        </p>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-slate-200/80 group-hover:border-white/15 flex items-center justify-between text-xs font-semibold text-emeraldDeep group-hover:text-amber-300">
-                        <span>Zero Paperwork Drag</span>
-                        <span>Digital Intake</span>
-                    </div>
-                </div>
-            </div>
+      <!-- Category Breakdown -->
+      <section class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+        <div class="flex items-center justify-between mb-2.5">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">分類統計</h2>
+          <button onclick="clearFilter()" id="clear-filter-btn" class="hidden text-xs text-indigo-600 font-medium">顯示全部</button>
         </div>
-    </section>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2" id="category-stats"></div>
+      </section>
 
-    <!-- =====================================================================
-         5. "HOW THE 24-HOUR FAST TRACK WORKS" (3-STEP PROCESS TIMELINE)
-    ====================================================================== -->
-    <section id="fast-track-process" class="py-20 lg:py-28 bg-emeraldDeep text-white relative overflow-hidden">
-        <div class="absolute inset-0 subtle-grid pointer-events-none"></div>
-        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="max-w-3xl mx-auto text-center mb-16">
-                <span class="text-xs font-bold uppercase tracking-[0.2em] text-amber-400">Engineered Workflow</span>
-                <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-3 tracking-tight">
-                    How the 24-Hour Fast Track Works
-                </h2>
-                <p class="text-teal-100/85 text-base sm:text-lg mt-4">
-                    A disciplined three-stage execution protocol designed to turn urgent deal instructions into closing-ready entities.
-                </p>
-            </div>
-
-            <div class="grid lg:grid-cols-3 gap-8 relative">
-                <!-- Horizontal connector line on desktop -->
-                <div class="hidden lg:block absolute top-12 left-[16%] right-[16%] h-0.5 bg-gradient-to-r from-signalOrange via-amber-400 to-emerald-400 opacity-40"></div>
-
-                <!-- Step 1 -->
-                <div class="relative glass-panel rounded-2xl p-8">
-                    <div class="w-12 h-12 rounded-2xl bg-signalOrange text-white font-display font-bold text-lg flex items-center justify-center shadow-glow-orange mb-6 relative z-10">
-                        01
-                    </div>
-                    <div class="text-xs font-semibold uppercase tracking-wider text-amber-300 mb-2">Hour 0 · Digital Intake</div>
-                    <h3 class="font-display font-bold text-xl text-white">
-                        Submit Smart Onboarding &amp; KYC
-                    </h3>
-                    <p class="text-sm text-teal-100/85 mt-3 leading-relaxed">
-                        Complete our streamlined digital onboarding form and upload full KYC documentation for the principals/fund sponsor—eliminating back-and-forth email chains.
-                    </p>
-                </div>
-
-                <!-- Step 2 -->
-                <div class="relative glass-panel rounded-2xl p-8">
-                    <div class="w-12 h-12 rounded-2xl bg-tealMid border border-amber-400/50 text-amber-300 font-display font-bold text-lg flex items-center justify-center mb-6 relative z-10">
-                        02
-                    </div>
-                    <div class="text-xs font-semibold uppercase tracking-wider text-amber-300 mb-2">Immediate Priority Action</div>
-                    <h3 class="font-display font-bold text-xl text-white">
-                        Dedicated HK Deal Desk Review
-                    </h3>
-                    <p class="text-sm text-teal-100/85 mt-3 leading-relaxed">
-                        Our Hong Kong specialists perform rapid compliance verification, confirm entity name availability, and submit priority electronic filings to BVI or Cayman registries.
-                    </p>
-                </div>
-
-                <!-- Step 3 -->
-                <div class="relative glass-panel rounded-2xl p-8">
-                    <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 font-display font-bold text-lg flex items-center justify-center mb-6 relative z-10">
-                        03
-                    </div>
-                    <div class="text-xs font-semibold uppercase tracking-wider text-emerald-300 mb-2">Closing Ready</div>
-                    <h3 class="font-display font-bold text-xl text-white">
-                        Entity Ready in as Fast as 24 Hours*
-                    </h3>
-                    <p class="text-sm text-teal-100/85 mt-3 leading-relaxed">
-                        Receive your Certificate of Incorporation, M&amp;A, initial director appointments, statutory registers, and Certificate of Incumbency ready for transaction execution.
-                    </p>
-                </div>
-            </div>
+      <!-- Transaction Ledger -->
+      <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">流水帳明細</h2>
+          <span class="text-xs text-slate-400" id="tx-count">0 筆</span>
         </div>
-    </section>
+        <div id="tx-list" class="divide-y divide-slate-100"></div>
+      </section>
+    </main>
+  </div>
 
-    <!-- =====================================================================
-         6. HIGH-CONVERTING "FAST TRACK" LEAD CAPTURE SECTION (SPLIT LAYOUT)
-    ====================================================================== -->
-    <section id="fast-track-form" class="py-20 lg:py-28 bg-softSlate">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="bg-white rounded-3xl shadow-institutional border border-slate-200/90 overflow-hidden grid lg:grid-cols-12">
-                
-                <!-- Left Side: Direct Assurance & HK Deal Desk Details -->
-                <div class="lg:col-span-5 bg-gradient-to-br from-emeraldDeep via-tealDark to-emeraldDeep text-white p-8 sm:p-12 flex flex-col justify-between">
-                    <div>
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-amber-300 text-xs font-semibold mb-6">
-                            <span class="w-2 h-2 rounded-full bg-signalOrange"></span>
-                            Priority Transaction Desk
-                        </div>
-                        <h2 class="font-display font-bold text-3xl sm:text-4xl leading-tight">
-                            Put Your Next M&amp;A Deal on the Fast Track.
-                        </h2>
-                        <p class="text-teal-100/90 mt-4 leading-relaxed text-sm sm:text-base">
-                            Submit your deal parameters below. A senior member of our Hong Kong M&amp;A corporate services desk will respond promptly with entity name check confirmation and your Smart Onboarding link.
-                        </p>
-
-                        <div class="mt-8 space-y-5">
-                            <div class="flex items-start gap-3.5">
-                                <div class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center text-signalOrange shrink-0 mt-0.5">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-                                    </svg>
-                                </div>
-                                <div>
-                                    <h3 class="font-semibold text-sm text-white">Strict Transaction Confidentiality</h3>
-                                    <p class="text-xs text-teal-200/80 mt-0.5">All inquiries and deal structures are handled under strict institutional confidentiality protocols.</p>
-                                </div>
-                            </div>
-
-                            <div class="flex items-start gap-3.5">
-                                <div class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center text-amber-400 shrink-0 mt-0.5">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
-                                    </svg>
-                                </div>
-                                <div>
-                                    <h3 class="font-semibold text-sm text-white">Direct Hong Kong Counsel Liaison</h3>
-                                    <p class="text-xs text-teal-200/80 mt-0.5">We work seamlessly alongside onshore HK law firms and in-house PE legal teams.</p>
-                                </div>
-                            </div>
-
-                            <div class="flex items-start gap-3.5">
-                                <div class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center text-emerald-400 shrink-0 mt-0.5">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                    </svg>
-                                </div>
-                                <div>
-                                    <h3 class="font-semibold text-sm text-white">Complete Closing Package</h3>
-                                    <p class="text-xs text-teal-200/80 mt-0.5">Incorporation, director appointments, registers &amp; Certificate of Incumbency in one coordinated workflow.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="mt-10 pt-6 border-t border-white/15 text-xs text-teal-200/75">
-                        <div class="font-semibold text-white">Ascentium Hong Kong SAR</div>
-                        <div class="mt-1">Corporate, Fund &amp; Fiduciary Solutions · M&amp;A Transaction Desk</div>
-                    </div>
-                </div>
-
-                <!-- Right Side: Low-Friction B2B Lead Capture Form -->
-                <div class="lg:col-span-7 p-8 sm:p-12 bg-white">
-                    <div id="form-container">
-                        <div class="mb-6">
-                            <h3 class="font-display font-bold text-2xl text-emeraldDeep">Request 24-Hour Fast-Track Setup</h3>
-                            <p class="text-sm text-slate-500 mt-1">Takes less than 45 seconds. Receive immediate access to our Smart Onboarding workflow.</p>
-                        </div>
-
-                        <form id="fastTrackForm" onsubmit="handleFastTrackSubmit(event)" class="space-y-5">
-                            <div class="grid sm:grid-cols-2 gap-5">
-                                <!-- Full Name -->
-                                <div>
-                                    <label for="fullName" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
-                                        Full Name <span class="text-signalOrange">*</span>
-                                    </label>
-                                    <input type="text" id="fullName" name="fullName" required placeholder="e.g., Alex Chan"
-                                        class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-signalOrange/40 focus:border-signalOrange transition-all">
-                                </div>
-
-                                <!-- Work Email -->
-                                <div>
-                                    <label for="workEmail" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
-                                        Work Email <span class="text-signalOrange">*</span>
-                                    </label>
-                                    <input type="email" id="workEmail" name="workEmail" required placeholder="alex.chan@firm.com"
-                                        class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-signalOrange/40 focus:border-signalOrange transition-all">
-                                </div>
-                            </div>
-
-                            <div class="grid sm:grid-cols-2 gap-5">
-                                <!-- Firm / Fund Name -->
-                                <div>
-                                    <label for="orgName" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
-                                        Firm / Fund Name <span class="text-signalOrange">*</span>
-                                    </label>
-                                    <input type="text" id="orgName" name="orgName" required placeholder="e.g., Sterling & Partners / Harbour Capital"
-                                        class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-signalOrange/40 focus:border-signalOrange transition-all">
-                                </div>
-
-                                <!-- Role / Title -->
-                                <div>
-                                    <label for="roleTitle" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
-                                        Role / Title <span class="text-signalOrange">*</span>
-                                    </label>
-                                    <select id="roleTitle" name="roleTitle" required
-                                        class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-signalOrange/40 focus:border-signalOrange transition-all">
-                                        <option value="" disabled selected>Select your role</option>
-                                        <option value="Partner / Head of M&A">Partner / Head of Corporate &amp; M&amp;A</option>
-                                        <option value="Law Firm Counsel / Associate">Counsel / Senior or Managing Associate</option>
-                                        <option value="Junior / Corporate Associate">Associate / Transaction Lawyer</option>
-                                        <option value="In-House PE / VC Legal Counsel">In-House PE / VC Legal Counsel (GC / VP Legal)</option>
-                                        <option value="Other Legal / Deal Role">Other Legal / Transaction Role</option>
-                                    </select>
-                                </div>
-                            </div>
-
-                            <div class="grid sm:grid-cols-2 gap-5">
-                                <!-- Jurisdiction Needed -->
-                                <div>
-                                    <label for="jurisdiction" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
-                                        Jurisdiction Needed <span class="text-signalOrange">*</span>
-                                    </label>
-                                    <select id="jurisdiction" name="jurisdiction" required
-                                        class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-signalOrange/40 focus:border-signalOrange transition-all">
-                                        <option value="BVI (British Virgin Islands)">BVI (British Virgin Islands)</option>
-                                        <option value="Cayman Islands">Cayman Islands</option>
-                                        <option value="Both BVI & Cayman / Unsure">Both BVI &amp; Cayman / Unsure</option>
-                                    </select>
-                                </div>
-
-                                <!-- Target Deal Timeline -->
-                                <div>
-                                    <label for="timeline" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
-                                        Target Deal Timeline <span class="text-signalOrange">*</span>
-                                    </label>
-                                    <select id="timeline" name="timeline" required
-                                        class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-signalOrange/40 focus:border-signalOrange transition-all">
-                                        <option value="Urgent: Within 24–48 hrs">Urgent: Within 24–48 hrs</option>
-                                        <option value="Within 1 week">Within 1 week</option>
-                                        <option value="Upcoming M&A pipeline">Upcoming M&amp;A pipeline</option>
-                                    </select>
-                                </div>
-                            </div>
-
-                            <!-- Optional quick note -->
-                            <div>
-                                <label for="dealNotes" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
-                                    Proposed Entity Name or Special Requirements <span class="text-slate-400 font-normal normal-case">(Optional)</span>
-                                </label>
-                                <input type="text" id="dealNotes" name="dealNotes" placeholder="e.g., Name check for Phoenix BidCo Limited, COI required for closing"
-                                    class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-signalOrange/40 focus:border-signalOrange transition-all">
-                            </div>
-
-                            <!-- Submit CTA -->
-                            <div class="pt-2">
-                                <button type="submit" class="w-full py-4 px-6 rounded-xl bg-signalOrange hover:bg-signalOrangeHover text-white font-display font-bold text-base shadow-glow-orange transition-all duration-200 hover:-translate-y-0.5 flex items-center justify-center gap-2">
-                                    <span>Get on the Fast Track &raquo;</span>
-                                </button>
-                            </div>
-
-                            <p class="text-[11px] text-slate-500 leading-relaxed">
-                                By submitting this form, you agree to be contacted by Ascentium’s Hong Kong transaction desk regarding your offshore SPV inquiry. Your information is kept strictly confidential.
-                            </p>
-                        </form>
-                    </div>
-
-                    <!-- Interactive Confirmation State (Hidden until submission) -->
-                    <div id="confirmation-state" class="hidden py-8 text-center space-y-6">
-                        <div class="w-16 h-16 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center mx-auto shadow-sm">
-                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M5 13l4 4L19 7" />
-                            </svg>
-                        </div>
-                        <div class="max-w-md mx-auto">
-                            <span class="text-xs font-bold uppercase tracking-widest text-signalOrange">Fast-Track Priority Logged</span>
-                            <h3 class="font-display font-bold text-2xl text-emeraldDeep mt-2">
-                                Your Inquiry is With Our Hong Kong Deal Desk
-                            </h3>
-                            <p id="confirmation-summary" class="text-sm text-slate-600 mt-3 leading-relaxed">
-                                Thank you. Our Hong Kong corporate services team is reviewing your request and will send your Smart Onboarding link shortly.
-                            </p>
-                        </div>
-
-                        <div class="max-w-md mx-auto p-4 rounded-2xl bg-softSlate border border-slate-200 text-left text-xs text-slate-600 space-y-2">
-                            <div class="font-semibold text-emeraldDeep">What Happens Next:</div>
-                            <div>1. Instant registry name availability check initiated for your requested jurisdiction.</div>
-                            <div>2. Smart Onboarding &amp; KYC portal link dispatched to your work email.</div>
-                            <div>3. Dedicated HK Deal Manager assigned to coordinate your 24-hour turnaround.</div>
-                        </div>
-
-                        <div class="pt-2">
-                            <button type="button" onclick="resetFastTrackForm()" class="text-xs font-semibold text-slate-500 hover:text-emeraldDeep underline transition-colors">
-                                Submit another entity request
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
+  <!-- Add Entry Modal -->
+  <div id="entry-modal" class="fixed inset-0 bg-slate-900/50 hidden items-end sm:items-center justify-center z-50">
+    <div class="bg-white w-full max-w-lg rounded-t-2xl sm:rounded-2xl p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-base text-slate-900" id="entry-modal-title">新增支出</h3>
+        <button onclick="closeEntryModal()" class="text-slate-400 hover:text-slate-600 text-xl leading-none">&times;</button>
+      </div>
+      <form onsubmit="saveEntry(event)" class="space-y-3">
+        <input type="hidden" id="entry-type" value="expense" />
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">日期 (Date)</label>
+            <input type="date" id="entry-date" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div id="category-field">
+            <label class="block text-xs font-medium text-slate-600 mb-1">種類 (Category)</label>
+            <select id="entry-category" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="Food">Food</option>
+              <option value="Transport">Transport</option>
+              <option value="Sightseeing">Sightseeing</option>
+              <option value="Stamp">Stamp</option>
+              <option value="Others">Others</option>
+            </select>
+          </div>
         </div>
-    </section>
-
-    <!-- =====================================================================
-         7. FOOTER & LEGAL FINE PRINT
-    ====================================================================== -->
-    <footer class="bg-emeraldDeep text-teal-100/80 border-t border-white/10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-10 border-b border-white/10">
-                <!-- Brand -->
-                <div class="flex items-center gap-3">
-                    <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-signalOrange to-amber-500 flex items-center justify-center">
-                        <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M12 2L2 19h20L12 2z"></path>
-                            <path d="M12 9v5"></path>
-                        </svg>
-                    </div>
-                    <div>
-                        <span class="font-display font-bold text-lg text-white tracking-tight">Ascentium</span>
-                        <span class="block text-xs text-teal-200/70">Hong Kong SAR · Corporate, Fund &amp; Fiduciary Services</span>
-                    </div>
-                </div>
-
-                <!-- Quick Links -->
-                <div class="flex flex-wrap gap-6 text-xs font-medium text-teal-200/80">
-                    <a href="#audience-solutions" class="hover:text-white transition-colors">Law Firm &amp; PE Solutions</a>
-                    <a href="#deliverables" class="hover:text-white transition-colors">24-Hour Deliverables</a>
-                    <a href="#fast-track-process" class="hover:text-white transition-colors">Fast-Track Process</a>
-                    <a href="#fast-track-form" class="text-signalOrange hover:text-amber-400 font-semibold transition-colors">Get on the Fast Track</a>
-                </div>
-            </div>
-
-            <!-- Mandatory Campaign Disclaimer & Copyright -->
-            <div class="pt-8 space-y-4">
-                <p class="text-xs text-teal-200/75 leading-relaxed bg-white/5 p-4 rounded-xl border border-white/10">
-                    *Note: 24-hour timeline begins upon complete submission of the smart onboarding form and full KYC documentation, subject to the relevant requirements and circumstances.
-                </p>
-                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[11px] text-teal-200/50">
-                    <span>&copy; 2026 Ascentium. All rights reserved. Hong Kong SAR.</span>
-                    <span>BVI &amp; Cayman Islands Corporate Services · Institutional M&amp;A Support</span>
-                </div>
-            </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">描述 (Description)</label>
+          <input type="text" id="entry-desc" placeholder="例如：curry chick@coco" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
         </div>
-    </footer>
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1" id="entry-amount-label">金額 (Amount)</label>
+          <input type="number" step="any" min="0.01" id="entry-amount" placeholder="5000" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div class="pt-2 flex gap-2">
+          <button type="button" onclick="closeEntryModal()" class="flex-1 py-2.5 rounded-xl border border-slate-300 text-sm font-medium text-slate-700">取消</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold">儲存</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
-    <!-- Interactive Script -->
-    <script>
-        // Toggle between Law Firms (Variant A) and PE Funds (Variant B)
-        function switchAudience(type) {
-            const tabLaw = document.getElementById('tab-law');
-            const tabPe = document.getElementById('tab-pe');
-            const panelLaw = document.getElementById('panel-law');
-            const panelPe = document.getElementById('panel-pe');
+  <!-- Add Country Modal -->
+  <div id="country-modal" class="fixed inset-0 bg-slate-900/50 hidden items-end sm:items-center justify-center z-50">
+    <div class="bg-white w-full max-w-lg rounded-t-2xl sm:rounded-2xl p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-base text-slate-900">新增國家／地區</h3>
+        <button onclick="closeCountryModal()" class="text-slate-400 hover:text-slate-600 text-xl leading-none">&times;</button>
+      </div>
+      <div>
+        <div class="text-xs font-medium text-slate-500 mb-2">快速新增</div>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" onclick="quickAddCountry('韓國','KR','KRW','₩')" class="text-xs px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200">🇰🇷 韓國 (KRW)</button>
+          <button type="button" onclick="quickAddCountry('泰國','TH','THB','฿')" class="text-xs px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200">🇹🇭 泰國 (THB)</button>
+          <button type="button" onclick="quickAddCountry('台灣','TW','TWD','NT$')" class="text-xs px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200">🇹🇼 台灣 (TWD)</button>
+          <button type="button" onclick="quickAddCountry('英國','GB','GBP','£')" class="text-xs px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200">🇬🇧 英國 (GBP)</button>
+          <button type="button" onclick="quickAddCountry('歐洲','EU','EUR','€')" class="text-xs px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200">🇪🇺 歐洲 (EUR)</button>
+          <button type="button" onclick="quickAddCountry('美國','US','USD','$')" class="text-xs px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200">🇺🇸 美國 (USD)</button>
+        </div>
+      </div>
+      <form onsubmit="saveCustomCountry(event)" class="space-y-3 border-t border-slate-100 pt-3">
+        <div class="text-xs font-medium text-slate-500">自訂國家</div>
+        <div class="grid grid-cols-3 gap-2">
+          <div class="col-span-2">
+            <input type="text" id="new-country-name" placeholder="國家名稱 (如: 新加坡)" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <input type="text" id="new-country-emoji" placeholder="Emoji 如 🇸🇬" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <input type="text" id="new-country-code" placeholder="貨幣代碼 (如: SGD)" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm uppercase" />
+          <input type="text" id="new-country-symbol" placeholder="符號 (如: S$)" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold">加入帳本</button>
+      </form>
+    </div>
+  </div>
 
-            if (type === 'law') {
-                tabLaw.className = 'px-5 sm:px-7 py-3 rounded-xl text-sm font-semibold transition-all duration-200 bg-emeraldDeep text-white shadow-md';
-                tabPe.className = 'px-5 sm:px-7 py-3 rounded-xl text-sm font-semibold transition-all duration-200 text-slate-700 hover:text-emeraldDeep';
-                panelLaw.classList.remove('hidden');
-                panelPe.classList.add('hidden');
-            } else {
-                tabPe.className = 'px-5 sm:px-7 py-3 rounded-xl text-sm font-semibold transition-all duration-200 bg-emeraldDeep text-white shadow-md';
-                tabLaw.className = 'px-5 sm:px-7 py-3 rounded-xl text-sm font-semibold transition-all duration-200 text-slate-700 hover:text-emeraldDeep';
-                panelPe.classList.remove('hidden');
-                panelLaw.classList.add('hidden');
-            }
+  <!-- Backup / Sync Modal -->
+  <div id="backup-modal" class="fixed inset-0 bg-slate-900/50 hidden items-end sm:items-center justify-center z-50">
+    <div class="bg-white w-full max-w-lg rounded-t-2xl sm:rounded-2xl p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-base text-slate-900">備份與跨裝置同步 (JSON)</h3>
+        <button onclick="closeBackupModal()" class="text-slate-400 hover:text-slate-600 text-xl leading-none">&times;</button>
+      </div>
+      <p class="text-xs text-slate-500">資料預設儲存在此裝置瀏覽器。如需轉移至 iPad 或其他手機，可複製同步碼或貼上匯入。</p>
+      <textarea id="sync-textarea" rows="5" class="w-full border border-slate-300 rounded-lg p-2.5 text-xs font-mono bg-slate-50" placeholder="按下方產生同步碼，或在此貼上同步碼再按匯入..."></textarea>
+      <div class="grid grid-cols-2 gap-2">
+        <button onclick="generateBackupCode()" class="py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-semibold border border-slate-200">複製全部資料</button>
+        <button onclick="importBackupCode()" class="py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold">匯入並覆蓋</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'travel_cash_ledger_v2';
+    const CATEGORIES = ['Food', 'Transport', 'Sightseeing', 'Stamp', 'Others'];
+    const CAT_EMOJI = { Food: '🍜', Transport: '🚆', Sightseeing: '⛩️', Stamp: '📮', Others: '🛍️' };
+
+    let state = loadState();
+    let activeCategoryFilter = null;
+
+    function defaultState() {
+      return {
+        activeId: 'jp',
+        countries: [
+          {
+            id: 'jp',
+            name: '日本',
+            emoji: '🇯🇵',
+            currency: 'JPY',
+            symbol: '¥',
+            bookForward: 0,
+            transactions: [
+              { id: 'demo1', date: '2026-12-20', type: 'expense', category: 'Food', description: 'curry chick@coco', amount: 5000 }
+            ]
+          }
+        ]
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.countries) && parsed.countries.length > 0) return parsed;
         }
+      } catch (e) {}
+      return defaultState();
+    }
 
-        // Focus first input smoothly when CTA is clicked
-        function focusLeadForm() {
-            setTimeout(() => {
-                const nameInput = document.getElementById('fullName');
-                if (nameInput) nameInput.focus({ preventScroll: true });
-            }, 600);
-        }
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      render();
+    }
 
-        // Pre-select role when clicking audience-specific CTA
-        function selectRolePreset(roleValue) {
-            const roleSelect = document.getElementById('roleTitle');
-            if (roleSelect) {
-                roleSelect.value = roleValue;
-            }
-            focusLeadForm();
-        }
+    function getActiveCountry() {
+      return state.countries.find(c => c.id === state.activeId) || state.countries[0];
+    }
 
-        // Handle Lead Form Submission with interactive feedback
-        function handleFastTrackSubmit(event) {
-            event.preventDefault();
-            
-            const name = document.getElementById('fullName').value.trim();
-            const email = document.getElementById('workEmail').value.trim();
-            const org = document.getElementById('orgName').value.trim();
-            const jurisdiction = document.getElementById('jurisdiction').value;
-            const timeline = document.getElementById('timeline').value;
+    function formatMoney(num, symbol) {
+      const n = Number(num) || 0;
+      const formatted = Number.isInteger(n) ? n.toLocaleString('en-US') : n.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+      return `${symbol}${formatted}`;
+    }
 
-            const summaryEl = document.getElementById('confirmation-summary');
-            summaryEl.innerHTML = `Thank you, <strong class="text-emeraldDeep">${escapeHtml(name)}</strong> (${escapeHtml(org)}). Our Hong Kong deal desk has prioritized your <strong class="text-emeraldDeep">${escapeHtml(jurisdiction)}</strong> request (${escapeHtml(timeline)}) and dispatched the Smart Onboarding link to <strong class="text-emeraldDeep">${escapeHtml(email)}</strong>.`;
+    function render() {
+      const active = getActiveCountry();
 
-            document.getElementById('form-container').classList.add('hidden');
-            document.getElementById('confirmation-state').classList.remove('hidden');
-        }
+      // Render country tabs
+      const tabsEl = document.getElementById('country-tabs');
+      tabsEl.innerHTML = state.countries.map(c => {
+        const isActive = c.id === active.id;
+        return `<button onclick="switchCountry('${c.id}')" class="shrink-0 text-xs font-semibold px-3 py-1.5 rounded-full border transition ${
+          isActive ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+        }">${c.emoji} ${c.name}</button>`;
+      }).join('') + `<button onclick="openCountryModal()" class="shrink-0 text-xs font-semibold px-3 py-1.5 rounded-full border border-dashed border-slate-300 text-slate-600 hover:bg-slate-50">＋ 新增國家</button>`;
 
-        // Reset form to allow additional entity submissions
-        function resetFastTrackForm() {
-            document.getElementById('fastTrackForm').reset();
-            document.getElementById('confirmation-state').classList.add('hidden');
-            document.getElementById('form-container').classList.remove('hidden');
-        }
+      // Calculate totals
+      const cashIn = active.transactions.filter(t => t.type === 'cashin').reduce((s, t) => s + Number(t.amount), 0);
+      const expense = active.transactions.filter(t => t.type === 'expense').reduce((s, t) => s + Number(t.amount), 0);
+      const balance = (Number(active.bookForward) || 0) + cashIn - expense;
 
-        // Basic HTML sanitization for confirmation output
-        function escapeHtml(str) {
-            const div = document.createElement('div');
-            div.textContent = str;
-            return div.innerHTML;
-        }
-    </script>
+      document.getElementById('balance-label').textContent = `${active.emoji} ${active.name} · 目前剩餘現金`;
+      document.getElementById('currency-badge').textContent = active.currency;
+      document.getElementById('current-balance').textContent = formatMoney(balance, active.symbol);
+      document.getElementById('summary-bf').textContent = formatMoney(active.bookForward, active.symbol);
+      document.getElementById('summary-in').textContent = formatMoney(cashIn, active.symbol);
+      document.getElementById('summary-out').textContent = formatMoney(expense, active.symbol);
+
+      // Category stats
+      const catEl = document.getElementById('category-stats');
+      const clearBtn = document.getElementById('clear-filter-btn');
+      clearBtn.classList.toggle('hidden', !activeCategoryFilter);
+
+      catEl.innerHTML = CATEGORIES.map(cat => {
+        const sum = active.transactions.filter(t => t.type === 'expense' && t.category === cat).reduce((s, t) => s + Number(t.amount), 0);
+        const selected = activeCategoryFilter === cat;
+        return `<button onclick="toggleFilter('${cat}')" class="text-left p-2.5 rounded-xl border transition ${
+          selected ? 'bg-indigo-50 border-indigo-300' : 'bg-slate-50 border-slate-100 hover:border-slate-200'
+        }">
+          <div class="text-[11px] text-slate-500 mb-0.5">${CAT_EMOJI[cat] || ''} ${cat}</div>
+          <div class="text-xs font-bold text-slate-800">${formatMoney(sum, active.symbol)}</div>
+        </button>`;
+      }).join('');
+
+      // Ledger sorted chronologically for running balance, displayed newest first
+      const chronological = [...active.transactions].sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
+      let running = Number(active.bookForward) || 0;
+      const withBalance = chronological.map(t => {
+        running += t.type === 'cashin' ? Number(t.amount) : -Number(t.amount);
+        return { ...t, runningBalance: running };
+      });
+
+      let displayList = [...withBalance].reverse();
+      if (activeCategoryFilter) {
+        displayList = displayList.filter(t => t.type === 'expense' && t.category === activeCategoryFilter);
+      }
+
+      document.getElementById('tx-count').textContent = `${displayList.length} 筆`;
+      const listEl = document.getElementById('tx-list');
+      if (displayList.length === 0) {
+        listEl.innerHTML = `<div class="p-6 text-center text-xs text-slate-400">暫時未有紀錄</div>`;
+        return;
+      }
+
+      listEl.innerHTML = displayList.map(t => {
+        const isIn = t.type === 'cashin';
+        return `<div class="px-4 py-3 flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5 mb-0.5">
+              <span class="text-xs font-semibold text-slate-900 truncate">${escapeHtml(t.description)}</span>
+              <span class="text-[10px] px-1.5 py-0.5 rounded font-medium ${isIn ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-600'}">${isIn ? 'Cash In' : t.category}</span>
+            </div>
+            <div class="text-[11px] text-slate-400">${t.date} · 餘額 ${formatMoney(t.runningBalance, active.symbol)}</div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="text-sm font-bold ${isIn ? 'text-emerald-600' : 'text-slate-900'}">${isIn ? '+' : '-'}${formatMoney(t.amount, active.symbol)}</span>
+            <button onclick="deleteTx('${t.id}')" class="text-slate-300 hover:text-rose-500 text-base leading-none px-1">&times;</button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function switchCountry(id) {
+      state.activeId = id;
+      activeCategoryFilter = null;
+      saveState();
+    }
+
+    function toggleFilter(cat) {
+      activeCategoryFilter = activeCategoryFilter === cat ? null : cat;
+      render();
+    }
+
+    function clearFilter() {
+      activeCategoryFilter = null;
+      render();
+    }
+
+    function editBookForward() {
+      const active = getActiveCountry();
+      const input = prompt(`輸入 ${active.name} 嘅 Book Forward (上期結餘 ${active.currency})：`, active.bookForward || 0);
+      if (input === null) return;
+      const val = parseFloat(input);
+      if (!isNaN(val)) {
+        active.bookForward = val;
+        saveState();
+      }
+    }
+
+    function openEntryModal(type) {
+      const active = getActiveCountry();
+      document.getElementById('entry-type').value = type;
+      document.getElementById('entry-modal-title').textContent = type === 'cashin' ? '新增唱錢 (Cash In)' : '新增支出 (Expense)';
+      document.getElementById('entry-amount-label').textContent = `金額 (${active.currency})`;
+      document.getElementById('category-field').classList.toggle('hidden', type === 'cashin');
+      document.getElementById('entry-date').value = new Date().toISOString().split('T')[0];
+      document.getElementById('entry-desc').value = '';
+      document.getElementById('entry-amount').value = '';
+      document.getElementById('entry-modal').classList.remove('hidden');
+      document.getElementById('entry-modal').classList.add('flex');
+    }
+
+    function closeEntryModal() {
+      document.getElementById('entry-modal').classList.add('hidden');
+      document.getElementById('entry-modal').classList.remove('flex');
+    }
+
+    function saveEntry(e) {
+      e.preventDefault();
+      const active = getActiveCountry();
+      const type = document.getElementById('entry-type').value;
+      active.transactions.push({
+        id: 'tx_' + Date.now(),
+        date: document.getElementById('entry-date').value,
+        type,
+        category: type === 'cashin' ? 'Cash In' : document.getElementById('entry-category').value,
+        description: document.getElementById('entry-desc').value.trim(),
+        amount: parseFloat(document.getElementById('entry-amount').value)
+      });
+      closeEntryModal();
+      saveState();
+    }
+
+    function deleteTx(id) {
+      if (!confirm('確定刪除此筆紀錄？')) return;
+      const active = getActiveCountry();
+      active.transactions = active.transactions.filter(t => t.id !== id);
+      saveState();
+    }
+
+    function openCountryModal() {
+      document.getElementById('country-modal').classList.remove('hidden');
+      document.getElementById('country-modal').classList.add('flex');
+    }
+
+    function closeCountryModal() {
+      document.getElementById('country-modal').classList.add('hidden');
+      document.getElementById('country-modal').classList.remove('flex');
+    }
+
+    function quickAddCountry(name, code, currency, symbol) {
+      const emojiMap = { KR: '🇰🇷', TH: '🇹🇭', TW: '🇹🇼', GB: '🇬🇧', EU: '🇪🇺', US: '🇺🇸' };
+      const id = 'c_' + code.toLowerCase() + '_' + Date.now();
+      state.countries.push({ id, name, emoji: emojiMap[code] || '🌍', currency, symbol, bookForward: 0, transactions: [] });
+      state.activeId = id;
+      closeCountryModal();
+      saveState();
+    }
+
+    function saveCustomCountry(e) {
+      e.preventDefault();
+      const name = document.getElementById('new-country-name').value.trim();
+      const emoji = document.getElementById('new-country-emoji').value.trim() || '🌍';
+      const currency = document.getElementById('new-country-code').value.trim().toUpperCase();
+      const symbol = document.getElementById('new-country-symbol').value.trim();
+      const id = 'c_' + Date.now();
+      state.countries.push({ id, name, emoji, currency, symbol, bookForward: 0, transactions: [] });
+      state.activeId = id;
+      closeCountryModal();
+      saveState();
+    }
+
+    function exportCSV() {
+      const active = getActiveCountry();
+      const chronological = [...active.transactions].sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
+      let running = Number(active.bookForward) || 0;
+      const rows = [['Date', 'Category', 'Description', 'Cash In', 'Expense', 'Running Balance']];
+      rows.push(['', 'Book Forward', 'Opening Balance', '', '', running]);
+      chronological.forEach(t => {
+        const isIn = t.type === 'cashin';
+        running += isIn ? Number(t.amount) : -Number(t.amount);
+        rows.push([
+          t.date,
+          isIn ? 'Cash In' : t.category,
+          `"${String(t.description).replace(/"/g, '""')}"`,
+          isIn ? t.amount : '',
+          isIn ? '' : t.amount,
+          running
+        ]);
+      });
+      const csv = '\uFEFF' + rows.map(r => r.join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `cash_ledger_${active.name}_${active.currency}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function openBackupModal() {
+      document.getElementById('sync-textarea').value = JSON.stringify(state);
+      document.getElementById('backup-modal').classList.remove('hidden');
+      document.getElementById('backup-modal').classList.add('flex');
+    }
+
+    function closeBackupModal() {
+      document.getElementById('backup-modal').classList.add('hidden');
+      document.getElementById('backup-modal').classList.remove('flex');
+    }
+
+    function generateBackupCode() {
+      const ta = document.getElementById('sync-textarea');
+      ta.value = JSON.stringify(state);
+      ta.select();
+      navigator.clipboard?.writeText(ta.value);
+      alert('已複製全部國家資料！');
+    }
+
+    function importBackupCode() {
+      try {
+        const parsed = JSON.parse(document.getElementById('sync-textarea').value.trim());
+        if (!parsed.countries || !Array.isArray(parsed.countries)) throw new Error('Invalid');
+        state = parsed;
+        closeBackupModal();
+        saveState();
+        alert('匯入成功！');
+      } catch (e) {
+        alert('同步碼格式不正確，請重新貼上。');
+      }
+    }
+
+    render();
+  </script>
 </body>
 </html>
