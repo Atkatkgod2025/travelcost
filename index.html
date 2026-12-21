@@ -15,6 +15,10 @@
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .drag-handle { touch-action: none; cursor: grab; }
+    .drag-handle:active { cursor: grabbing; }
+    .dragging-row { opacity: 0.5; background-color: #eef2ff !important; }
+    .drag-over-row { border-top: 2px solid #4f46e5 !important; }
   </style>
 </head>
 <body class="text-slate-800 pb-20">
@@ -27,11 +31,8 @@
           <h1 class="font-bold text-lg tracking-tight text-slate-900">Travel Ledger</h1>
         </div>
         <div class="flex items-center gap-2">
-          <button onclick="exportCSV()" class="text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-1.5 rounded-lg active:scale-95 transition">
+          <button onclick="exportCSV()" class="text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200 px-3 py-1.5 rounded-lg active:scale-95 transition">
             匯出 Excel
-          </button>
-          <button onclick="openBackupModal()" class="text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200 px-2.5 py-1.5 rounded-lg active:scale-95 transition">
-            備份/同步
           </button>
         </div>
       </div>
@@ -64,7 +65,7 @@
 
         <div class="grid grid-cols-3 gap-2 pt-3 border-t border-slate-700/80 text-xs">
           <div onclick="editBookForward()" class="cursor-pointer active:opacity-75">
-            <div class="text-slate-400 mb-0.5">Book Forward ✎</div>
+            <div class="text-slate-400 mb-0.5">Brought Forward ✎</div>
             <div class="font-semibold text-slate-100" id="summary-bf">¥0</div>
           </div>
           <div>
@@ -100,7 +101,10 @@
       <!-- Transaction Ledger -->
       <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
-          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">現金流水帳明細</h2>
+          <div>
+            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">現金流水帳明細</h2>
+            <p class="text-[10px] text-slate-400 mt-0.5" id="cash-drag-hint">按住左側 ⋮⋮ 可上下拖拉排序</p>
+          </div>
           <span class="text-xs text-slate-400" id="tx-count">0 筆</span>
         </div>
         <div id="tx-list" class="divide-y divide-slate-100"></div>
@@ -112,18 +116,18 @@
       <!-- Credit Card Summary Card -->
       <section class="bg-indigo-950 text-white rounded-2xl p-4 shadow-sm">
         <div class="flex items-center justify-between mb-1">
-          <span class="text-xs text-indigo-200 font-medium" id="card-total-label">旅行相關信用卡總額</span>
+          <span class="text-xs text-indigo-200 font-medium" id="card-total-label">旅行相關總額 (Exclude 非旅行)</span>
           <span class="text-xs text-indigo-300" id="card-currency-badge">JPY</span>
         </div>
         <div class="text-3xl font-bold tracking-tight mb-4" id="card-travel-total">¥0</div>
 
         <div class="grid grid-cols-2 gap-2 pt-3 border-t border-indigo-800/80 text-xs">
           <div>
-            <div class="text-indigo-300 mb-0.5">已勾選旅行項目</div>
-            <div class="font-semibold text-emerald-300" id="card-included-count">0 筆</div>
+            <div class="text-indigo-300 mb-0.5">全部總額 (Show 晒)</div>
+            <div class="font-semibold text-white" id="card-all-total">¥0 (0 筆)</div>
           </div>
           <div>
-            <div class="text-indigo-300 mb-0.5">不計入總額 (非旅行)</div>
+            <div class="text-indigo-300 mb-0.5">非旅行項目 (未 Tick)</div>
             <div class="font-semibold text-indigo-200" id="card-excluded-sum">¥0 (0 筆)</div>
           </div>
         </div>
@@ -142,13 +146,16 @@
           <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">按卡統計 (只計旅行相關)</h2>
           <button onclick="clearCardFilter()" id="clear-card-filter-btn" class="hidden text-xs text-indigo-600 font-medium">顯示全部</button>
         </div>
-        <div class="flex flex-wrap gap-2" id="card-stats"></div>
+        <div class="grid grid-cols-2 gap-2" id="card-stats"></div>
       </section>
 
       <!-- Credit Card List -->
       <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
-          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">信用卡消費紀錄</h2>
+          <div>
+            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">信用卡消費紀錄</h2>
+            <p class="text-[10px] text-slate-400 mt-0.5" id="card-drag-hint">按住左側 ⋮⋮ 可上下拖拉排序</p>
+          </div>
           <span class="text-xs text-slate-400" id="card-tx-count">0 筆</span>
         </div>
         <div id="card-tx-list" class="divide-y divide-slate-100"></div>
@@ -156,7 +163,7 @@
     </main>
   </div>
 
-  <!-- Add Cash Entry Modal -->
+  <!-- Add/Edit Cash Entry Modal -->
   <div id="entry-modal" class="fixed inset-0 bg-slate-900/50 hidden items-end sm:items-center justify-center z-50">
     <div class="bg-white w-full max-w-lg rounded-t-2xl sm:rounded-2xl p-5 space-y-4">
       <div class="flex items-center justify-between">
@@ -164,6 +171,7 @@
         <button onclick="closeEntryModal()" class="text-slate-400 hover:text-slate-600 text-xl leading-none">&times;</button>
       </div>
       <form onsubmit="saveEntry(event)" class="space-y-3">
+        <input type="hidden" id="entry-id" value="" />
         <input type="hidden" id="entry-type" value="expense" />
         <div class="grid grid-cols-2 gap-3">
           <div>
@@ -197,14 +205,15 @@
     </div>
   </div>
 
-  <!-- Add Credit Card Entry Modal -->
+  <!-- Add/Edit Credit Card Entry Modal -->
   <div id="card-modal" class="fixed inset-0 bg-slate-900/50 hidden items-end sm:items-center justify-center z-50">
     <div class="bg-white w-full max-w-lg rounded-t-2xl sm:rounded-2xl p-5 space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="font-bold text-base text-slate-900">新增信用卡消費</h3>
+        <h3 class="font-bold text-base text-slate-900" id="card-modal-title">新增信用卡消費</h3>
         <button onclick="closeCardModal()" class="text-slate-400 hover:text-slate-600 text-xl leading-none">&times;</button>
       </div>
       <form onsubmit="saveCardEntry(event)" class="space-y-3">
+        <input type="hidden" id="card-id" value="" />
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-medium text-slate-600 mb-1">日期 (Date)</label>
@@ -212,8 +221,12 @@
           </div>
           <div>
             <label class="block text-xs font-medium text-slate-600 mb-1">用邊張卡 (Card)</label>
-            <input type="text" id="card-name" list="saved-cards-list" placeholder="例如：HSBC Red" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-            <datalist id="saved-cards-list"></datalist>
+            <select id="card-name" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="AE">AE</option>
+              <option value="AE explorer">AE explorer</option>
+              <option value="ANA card">ANA card</option>
+              <option value="ANA apple">ANA apple</option>
+            </select>
           </div>
         </div>
         <div>
@@ -231,8 +244,8 @@
         <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
           <input type="checkbox" id="card-travel-related" checked class="w-4 h-4 text-indigo-600 rounded border-slate-300 focus:ring-indigo-500" />
           <div>
-            <div class="text-xs font-semibold text-slate-800">同旅行有關 (計入 Total)</div>
-            <div class="text-[11px] text-slate-500">唔 Tick 嘅話會保留紀錄，但唔計落總數</div>
+            <div class="text-xs font-semibold text-slate-800">同旅行有關 (計入 Exclude 總額)</div>
+            <div class="text-[11px] text-slate-500">唔 Tick 依然會計入「全部總額」，但唔計入旅行總額</div>
           </div>
         </label>
         <div class="pt-2 flex gap-2">
@@ -280,29 +293,14 @@
     </div>
   </div>
 
-  <!-- Backup / Sync Modal -->
-  <div id="backup-modal" class="fixed inset-0 bg-slate-900/50 hidden items-end sm:items-center justify-center z-50">
-    <div class="bg-white w-full max-w-lg rounded-t-2xl sm:rounded-2xl p-5 space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="font-bold text-base text-slate-900">備份與跨裝置同步 (JSON)</h3>
-        <button onclick="closeBackupModal()" class="text-slate-400 hover:text-slate-600 text-xl leading-none">&times;</button>
-      </div>
-      <p class="text-xs text-slate-500">資料預設儲存在此裝置瀏覽器。如需轉移至 iPad 或其他手機，可複製同步碼或貼上匯入。</p>
-      <textarea id="sync-textarea" rows="5" class="w-full border border-slate-300 rounded-lg p-2.5 text-xs font-mono bg-slate-50" placeholder="按下方產生同步碼，或在此貼上同步碼再按匯入..."></textarea>
-      <div class="grid grid-cols-2 gap-2">
-        <button onclick="generateBackupCode()" class="py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-semibold border border-slate-200">複製全部資料</button>
-        <button onclick="importBackupCode()" class="py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold">匯入並覆蓋</button>
-      </div>
-    </div>
-  </div>
-
   <script>
     const STORAGE_KEY = 'travel_cash_ledger_v2';
     const CATEGORIES = ['Food', 'Transport', 'Sightseeing', 'Stamp', 'Others'];
     const CAT_EMOJI = { Food: '🍜', Transport: '🚆', Sightseeing: '⛩️', Stamp: '📮', Others: '🛍️' };
+    const PRESET_CARDS = ['AE', 'AE explorer', 'ANA card', 'ANA apple'];
 
     let state = loadState();
-    let currentMode = 'cash'; // 'cash' or 'card'
+    let currentMode = 'cash';
     let activeCategoryFilter = null;
     let activeCardFilter = null;
 
@@ -368,7 +366,6 @@
     function render() {
       const active = getActiveCountry();
 
-      // Mode toggle styles
       const cashBtn = document.getElementById('mode-btn-cash');
       const cardBtn = document.getElementById('mode-btn-card');
       const viewCash = document.getElementById('view-cash');
@@ -388,7 +385,6 @@
         document.getElementById('header-emoji').textContent = '💳';
       }
 
-      // Render country tabs
       const tabsEl = document.getElementById('country-tabs');
       tabsEl.innerHTML = state.countries.map(c => {
         const isActive = c.id === active.id;
@@ -428,14 +424,18 @@
         </button>`;
       }).join('');
 
-      const chronological = [...active.transactions].sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
       let running = Number(active.bookForward) || 0;
-      const withBalance = chronological.map(t => {
+      const withBalance = active.transactions.map((t, idx) => {
         running += t.type === 'cashin' ? Number(t.amount) : -Number(t.amount);
-        return { ...t, runningBalance: running };
+        return { ...t, runningBalance: running, _idx: idx };
       });
 
-      let displayList = [...withBalance].reverse();
+      const canDrag = !activeCategoryFilter;
+      document.getElementById('cash-drag-hint').textContent = canDrag
+        ? '按住左側 ⋮⋮ 可上下拖拉排序（由上至下計餘額）'
+        : '篩選中暫停拖拉排序';
+
+      let displayList = withBalance;
       if (activeCategoryFilter) {
         displayList = displayList.filter(t => t.type === 'expense' && t.category === activeCategoryFilter);
       }
@@ -449,20 +449,26 @@
 
       listEl.innerHTML = displayList.map(t => {
         const isIn = t.type === 'cashin';
-        return `<div class="px-4 py-3 flex items-center justify-between gap-3">
-          <div class="min-w-0">
-            <div class="flex items-center gap-1.5 mb-0.5">
-              <span class="text-xs font-semibold text-slate-900 truncate">${escapeHtml(t.description)}</span>
-              <span class="text-[10px] px-1.5 py-0.5 rounded font-medium ${isIn ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-600'}">${isIn ? 'Cash In' : t.category}</span>
+        return `<div class="px-3 py-3 flex items-center justify-between gap-2 bg-white transition" data-id="${t.id}" ${canDrag ? 'draggable="true"' : ''}>
+          <div class="flex items-center gap-2 min-w-0">
+            ${canDrag ? `<span class="drag-handle text-slate-300 hover:text-slate-500 text-base leading-none select-none px-1" title="拖拉排序">⋮⋮</span>` : ''}
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 mb-0.5">
+                <span class="text-xs font-semibold text-slate-900 truncate">${escapeHtml(t.description)}</span>
+                <span class="text-[10px] px-1.5 py-0.5 rounded font-medium ${isIn ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-600'}">${isIn ? 'Cash In' : t.category}</span>
+              </div>
+              <div class="text-[11px] text-slate-400">${t.date} · 餘額 ${formatMoney(t.runningBalance, active.symbol)}</div>
             </div>
-            <div class="text-[11px] text-slate-400">${t.date} · 餘額 ${formatMoney(t.runningBalance, active.symbol)}</div>
           </div>
-          <div class="flex items-center gap-2 shrink-0">
+          <div class="flex items-center gap-1.5 shrink-0">
             <span class="text-sm font-bold ${isIn ? 'text-emerald-600' : 'text-slate-900'}">${isIn ? '+' : '-'}${formatMoney(t.amount, active.symbol)}</span>
-            <button onclick="deleteTx('${t.id}')" class="text-slate-300 hover:text-rose-500 text-base leading-none px-1">&times;</button>
+            <button onclick="openEditCashModal('${t.id}')" class="text-slate-400 hover:text-indigo-600 text-xs px-1" title="編輯">✎</button>
+            <button onclick="deleteTx('${t.id}')" class="text-slate-300 hover:text-rose-500 text-base leading-none px-1" title="刪除">&times;</button>
           </div>
         </div>`;
       }).join('');
+
+      if (canDrag) enableDragAndDrop(listEl, 'cash');
     }
 
     function renderCardView(active) {
@@ -470,37 +476,40 @@
       const included = cards.filter(t => t.travelRelated);
       const excluded = cards.filter(t => !t.travelRelated);
 
+      const allTotal = cards.reduce((s, t) => s + Number(t.amount), 0);
       const travelTotal = included.reduce((s, t) => s + Number(t.amount), 0);
       const excludedTotal = excluded.reduce((s, t) => s + Number(t.amount), 0);
 
-      document.getElementById('card-total-label').textContent = `${active.emoji} ${active.name} · 旅行相關信用卡總額`;
+      document.getElementById('card-total-label').textContent = `${active.emoji} ${active.name} · 旅行相關總額 (Exclude 非旅行)`;
       document.getElementById('card-currency-badge').textContent = active.currency;
       document.getElementById('card-travel-total').textContent = formatMoney(travelTotal, active.symbol);
-      document.getElementById('card-included-count').textContent = `${included.length} 筆`;
+      document.getElementById('card-all-total').textContent = `${formatMoney(allTotal, active.symbol)} (${cards.length} 筆)`;
       document.getElementById('card-excluded-sum').textContent = `${formatMoney(excludedTotal, active.symbol)} (${excluded.length} 筆)`;
 
-      // Breakdown by card name (only counting travel-related)
-      const cardNames = [...new Set(cards.map(t => t.card).filter(Boolean))];
+      // Preset 4 cards + any legacy card names
+      const extraCards = [...new Set(cards.map(t => t.card).filter(n => n && !PRESET_CARDS.includes(n)))];
+      const allCardNames = [...PRESET_CARDS, ...extraCards];
+
       const statsEl = document.getElementById('card-stats');
       document.getElementById('clear-card-filter-btn').classList.toggle('hidden', !activeCardFilter);
 
-      if (cardNames.length === 0) {
-        statsEl.innerHTML = `<span class="text-xs text-slate-400">未有信用卡紀錄</span>`;
-      } else {
-        statsEl.innerHTML = cardNames.map(name => {
-          const sum = cards.filter(t => t.card === name && t.travelRelated).reduce((s, t) => s + Number(t.amount), 0);
-          const selected = activeCardFilter === name;
-          return `<button onclick="toggleCardFilter('${escapeJs(name)}')" class="text-left px-3 py-2 rounded-xl border transition ${
-            selected ? 'bg-indigo-50 border-indigo-300' : 'bg-slate-50 border-slate-100 hover:border-slate-200'
-          }">
-            <div class="text-[11px] text-slate-500 mb-0.5">💳 ${escapeHtml(name)}</div>
-            <div class="text-xs font-bold text-slate-800">${formatMoney(sum, active.symbol)}</div>
-          </button>`;
-        }).join('');
-      }
+      statsEl.innerHTML = allCardNames.map(name => {
+        const sum = cards.filter(t => t.card === name && t.travelRelated).reduce((s, t) => s + Number(t.amount), 0);
+        const selected = activeCardFilter === name;
+        return `<button onclick="toggleCardFilter('${escapeJs(name)}')" class="text-left px-3 py-2 rounded-xl border transition ${
+          selected ? 'bg-indigo-50 border-indigo-300' : 'bg-slate-50 border-slate-100 hover:border-slate-200'
+        }">
+          <div class="text-[11px] text-slate-500 mb-0.5">💳 ${escapeHtml(name)}</div>
+          <div class="text-xs font-bold text-slate-800">${formatMoney(sum, active.symbol)}</div>
+        </button>`;
+      }).join('');
 
-      // List
-      let displayList = [...cards].sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
+      const canDrag = !activeCardFilter;
+      document.getElementById('card-drag-hint').textContent = canDrag
+        ? '按住左側 ⋮⋮ 可上下拖拉排序'
+        : '篩選中暫停拖拉排序';
+
+      let displayList = cards;
       if (activeCardFilter) {
         displayList = displayList.filter(t => t.card === activeCardFilter);
       }
@@ -514,25 +523,108 @@
 
       listEl.innerHTML = displayList.map(t => {
         const isRel = !!t.travelRelated;
-        return `<div class="px-4 py-3 flex items-center justify-between gap-3 ${isRel ? '' : 'bg-slate-50/70 opacity-75'}">
-          <div class="flex items-start gap-2.5 min-w-0">
-            <input type="checkbox" ${isRel ? 'checked' : ''} onchange="toggleCardTravelRelated('${t.id}')" class="mt-0.5 w-4 h-4 text-indigo-600 rounded border-slate-300 shrink-0" title="同旅行有關" />
+        return `<div class="px-3 py-3 flex items-center justify-between gap-2 transition ${isRel ? 'bg-white' : 'bg-slate-50/70 opacity-75'}" data-id="${t.id}" ${canDrag ? 'draggable="true"' : ''}>
+          <div class="flex items-center gap-2 min-w-0">
+            ${canDrag ? `<span class="drag-handle text-slate-300 hover:text-slate-500 text-base leading-none select-none px-1" title="拖拉排序">⋮⋮</span>` : ''}
+            <input type="checkbox" ${isRel ? 'checked' : ''} onchange="toggleCardTravelRelated('${t.id}')" class="w-4 h-4 text-indigo-600 rounded border-slate-300 shrink-0" title="同旅行有關" />
             <div class="min-w-0">
               <div class="flex items-center gap-1.5 flex-wrap mb-0.5">
                 <span class="text-xs font-semibold text-slate-900 truncate">${escapeHtml(t.shop)}</span>
                 <span class="text-[10px] px-1.5 py-0.5 rounded font-medium bg-indigo-50 text-indigo-700">${escapeHtml(t.card)}</span>
-                ${!isRel ? '<span class="text-[10px] px-1.5 py-0.5 rounded font-medium bg-slate-200 text-slate-600">不計入總額</span>' : ''}
+                ${!isRel ? '<span class="text-[10px] px-1.5 py-0.5 rounded font-medium bg-slate-200 text-slate-600">非旅行</span>' : ''}
               </div>
               <div class="text-[11px] text-slate-600 truncate">${escapeHtml(t.item)}</div>
               <div class="text-[10px] text-slate-400">${t.date}</div>
             </div>
           </div>
-          <div class="flex items-center gap-2 shrink-0">
+          <div class="flex items-center gap-1.5 shrink-0">
             <span class="text-sm font-bold ${isRel ? 'text-slate-900' : 'text-slate-400 line-through'}">${formatMoney(t.amount, active.symbol)}</span>
-            <button onclick="deleteCardTx('${t.id}')" class="text-slate-300 hover:text-rose-500 text-base leading-none px-1">&times;</button>
+            <button onclick="openEditCardModal('${t.id}')" class="text-slate-400 hover:text-indigo-600 text-xs px-1" title="編輯">✎</button>
+            <button onclick="deleteCardTx('${t.id}')" class="text-slate-300 hover:text-rose-500 text-base leading-none px-1" title="刪除">&times;</button>
           </div>
         </div>`;
       }).join('');
+
+      if (canDrag) enableDragAndDrop(listEl, 'card');
+    }
+
+    function enableDragAndDrop(container, mode) {
+      let draggingEl = null;
+
+      function reorderArray(fromId, toId) {
+        if (!fromId || !toId || fromId === toId) return;
+        const active = getActiveCountry();
+        const arr = mode === 'cash' ? active.transactions : active.cardTransactions;
+        const fromIdx = arr.findIndex(x => x.id === fromId);
+        const toIdx = arr.findIndex(x => x.id === toId);
+        if (fromIdx === -1 || toIdx === -1) return;
+        const [moved] = arr.splice(fromIdx, 1);
+        arr.splice(toIdx, 0, moved);
+        saveState();
+      }
+
+      container.querySelectorAll('[data-id]').forEach(row => {
+        row.addEventListener('dragstart', () => {
+          draggingEl = row;
+          row.classList.add('dragging-row');
+        });
+        row.addEventListener('dragend', () => {
+          row.classList.remove('dragging-row');
+          container.querySelectorAll('.drag-over-row').forEach(el => el.classList.remove('drag-over-row'));
+          draggingEl = null;
+        });
+        row.addEventListener('dragover', e => {
+          e.preventDefault();
+          if (draggingEl && draggingEl !== row) {
+            container.querySelectorAll('.drag-over-row').forEach(el => el.classList.remove('drag-over-row'));
+            row.classList.add('drag-over-row');
+          }
+        });
+        row.addEventListener('drop', e => {
+          e.preventDefault();
+          row.classList.remove('drag-over-row');
+          if (draggingEl && draggingEl !== row) {
+            reorderArray(draggingEl.dataset.id, row.dataset.id);
+          }
+        });
+
+        const handle = row.querySelector('.drag-handle');
+        if (handle) {
+          let touchDragging = false;
+          let targetRow = null;
+
+          handle.addEventListener('touchstart', () => {
+            touchDragging = true;
+            draggingEl = row;
+            row.classList.add('dragging-row');
+          }, { passive: true });
+
+          handle.addEventListener('touchmove', e => {
+            if (!touchDragging) return;
+            e.preventDefault();
+            const touch = e.touches[0];
+            const elUnder = document.elementFromPoint(touch.clientX, touch.clientY);
+            const rowUnder = elUnder ? elUnder.closest('[data-id]') : null;
+            container.querySelectorAll('.drag-over-row').forEach(el => el.classList.remove('drag-over-row'));
+            if (rowUnder && rowUnder !== draggingEl && container.contains(rowUnder)) {
+              targetRow = rowUnder;
+              rowUnder.classList.add('drag-over-row');
+            }
+          }, { passive: false });
+
+          handle.addEventListener('touchend', () => {
+            if (!touchDragging) return;
+            touchDragging = false;
+            row.classList.remove('dragging-row');
+            container.querySelectorAll('.drag-over-row').forEach(el => el.classList.remove('drag-over-row'));
+            if (draggingEl && targetRow && draggingEl !== targetRow) {
+              reorderArray(draggingEl.dataset.id, targetRow.dataset.id);
+            }
+            draggingEl = null;
+            targetRow = null;
+          });
+        }
+      });
     }
 
     function escapeHtml(str) {
@@ -572,7 +664,7 @@
 
     function editBookForward() {
       const active = getActiveCountry();
-      const input = prompt(`輸入 ${active.name} 嘅 Book Forward (上期結餘 ${active.currency})：`, active.bookForward || 0);
+      const input = prompt(`輸入 ${active.name} 嘅 Brought Forward (上期結餘 ${active.currency})：`, active.bookForward || 0);
       if (input === null) return;
       const val = parseFloat(input);
       if (!isNaN(val)) {
@@ -581,9 +673,9 @@
       }
     }
 
-    // Cash Entry Modal
     function openEntryModal(type) {
       const active = getActiveCountry();
+      document.getElementById('entry-id').value = '';
       document.getElementById('entry-type').value = type;
       document.getElementById('entry-modal-title').textContent = type === 'cashin' ? '新增唱錢 (Cash In)' : '新增支出 (Expense)';
       document.getElementById('entry-amount-label').textContent = `金額 (${active.currency})`;
@@ -591,6 +683,23 @@
       document.getElementById('entry-date').value = new Date().toISOString().split('T')[0];
       document.getElementById('entry-desc').value = '';
       document.getElementById('entry-amount').value = '';
+      document.getElementById('entry-modal').classList.remove('hidden');
+      document.getElementById('entry-modal').classList.add('flex');
+    }
+
+    function openEditCashModal(id) {
+      const active = getActiveCountry();
+      const tx = active.transactions.find(t => t.id === id);
+      if (!tx) return;
+      document.getElementById('entry-id').value = tx.id;
+      document.getElementById('entry-type').value = tx.type;
+      document.getElementById('entry-modal-title').textContent = tx.type === 'cashin' ? '編輯唱錢 (Cash In)' : '編輯支出 (Expense)';
+      document.getElementById('entry-amount-label').textContent = `金額 (${active.currency})`;
+      document.getElementById('category-field').classList.toggle('hidden', tx.type === 'cashin');
+      document.getElementById('entry-date').value = tx.date;
+      if (tx.type !== 'cashin') document.getElementById('entry-category').value = tx.category;
+      document.getElementById('entry-desc').value = tx.description;
+      document.getElementById('entry-amount').value = tx.amount;
       document.getElementById('entry-modal').classList.remove('hidden');
       document.getElementById('entry-modal').classList.add('flex');
     }
@@ -603,15 +712,22 @@
     function saveEntry(e) {
       e.preventDefault();
       const active = getActiveCountry();
+      const editId = document.getElementById('entry-id').value;
       const type = document.getElementById('entry-type').value;
-      active.transactions.push({
-        id: 'tx_' + Date.now(),
+      const payload = {
         date: document.getElementById('entry-date').value,
         type,
         category: type === 'cashin' ? 'Cash In' : document.getElementById('entry-category').value,
         description: document.getElementById('entry-desc').value.trim(),
         amount: parseFloat(document.getElementById('entry-amount').value)
-      });
+      };
+
+      if (editId) {
+        const idx = active.transactions.findIndex(t => t.id === editId);
+        if (idx !== -1) active.transactions[idx] = { ...active.transactions[idx], ...payload };
+      } else {
+        active.transactions.push({ id: 'tx_' + Date.now(), ...payload });
+      }
       closeEntryModal();
       saveState();
     }
@@ -623,21 +739,42 @@
       saveState();
     }
 
-    // Credit Card Entry Modal
+    function populateCardSelectOptions(selectedValue) {
+      const sel = document.getElementById('card-name');
+      const options = [...PRESET_CARDS];
+      if (selectedValue && !options.includes(selectedValue)) options.push(selectedValue);
+      sel.innerHTML = options.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('');
+      sel.value = selectedValue && options.includes(selectedValue) ? selectedValue : PRESET_CARDS[0];
+    }
+
     function openCardModal() {
       const active = getActiveCountry();
+      document.getElementById('card-id').value = '';
+      document.getElementById('card-modal-title').textContent = '新增信用卡消費';
       document.getElementById('card-amount-label').textContent = `金額 (${active.currency})`;
       document.getElementById('card-date').value = new Date().toISOString().split('T')[0];
+      populateCardSelectOptions(PRESET_CARDS[0]);
       document.getElementById('card-shop').value = '';
       document.getElementById('card-item').value = '';
       document.getElementById('card-amount').value = '';
       document.getElementById('card-travel-related').checked = true;
+      document.getElementById('card-modal').classList.remove('hidden');
+      document.getElementById('card-modal').classList.add('flex');
+    }
 
-      // Populate datalist with previously used card names across all countries
-      const allCardNames = new Set();
-      state.countries.forEach(c => (c.cardTransactions || []).forEach(t => { if (t.card) allCardNames.add(t.card); }));
-      document.getElementById('saved-cards-list').innerHTML = [...allCardNames].map(n => `<option value="${escapeHtml(n)}"></option>`).join('');
-
+    function openEditCardModal(id) {
+      const active = getActiveCountry();
+      const tx = (active.cardTransactions || []).find(t => t.id === id);
+      if (!tx) return;
+      document.getElementById('card-id').value = tx.id;
+      document.getElementById('card-modal-title').textContent = '編輯信用卡消費';
+      document.getElementById('card-amount-label').textContent = `金額 (${active.currency})`;
+      document.getElementById('card-date').value = tx.date;
+      populateCardSelectOptions(tx.card);
+      document.getElementById('card-shop').value = tx.shop;
+      document.getElementById('card-item').value = tx.item;
+      document.getElementById('card-amount').value = tx.amount;
+      document.getElementById('card-travel-related').checked = !!tx.travelRelated;
       document.getElementById('card-modal').classList.remove('hidden');
       document.getElementById('card-modal').classList.add('flex');
     }
@@ -650,15 +787,22 @@
     function saveCardEntry(e) {
       e.preventDefault();
       const active = getActiveCountry();
-      active.cardTransactions.push({
-        id: 'cc_' + Date.now(),
+      const editId = document.getElementById('card-id').value;
+      const payload = {
         date: document.getElementById('card-date').value,
-        card: document.getElementById('card-name').value.trim(),
+        card: document.getElementById('card-name').value,
         shop: document.getElementById('card-shop').value.trim(),
         item: document.getElementById('card-item').value.trim(),
         amount: parseFloat(document.getElementById('card-amount').value),
         travelRelated: document.getElementById('card-travel-related').checked
-      });
+      };
+
+      if (editId) {
+        const idx = active.cardTransactions.findIndex(t => t.id === editId);
+        if (idx !== -1) active.cardTransactions[idx] = { ...active.cardTransactions[idx], ...payload };
+      } else {
+        active.cardTransactions.push({ id: 'cc_' + Date.now(), ...payload });
+      }
       closeCardModal();
       saveState();
     }
@@ -679,7 +823,6 @@
       saveState();
     }
 
-    // Country Modal
     function openCountryModal() {
       document.getElementById('country-modal').classList.remove('hidden');
       document.getElementById('country-modal').classList.add('flex');
@@ -712,18 +855,16 @@
       saveState();
     }
 
-    // Export CSV (matches active mode)
     function exportCSV() {
       const active = getActiveCountry();
       let rows = [];
       let filename = '';
 
       if (currentMode === 'cash') {
-        const chronological = [...active.transactions].sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
         let running = Number(active.bookForward) || 0;
         rows = [['Date', 'Category', 'Description', 'Cash In', 'Expense', 'Running Balance']];
-        rows.push(['', 'Book Forward', 'Opening Balance', '', '', running]);
-        chronological.forEach(t => {
+        rows.push(['', 'Brought Forward', 'Opening Balance', '', '', running]);
+        active.transactions.forEach(t => {
           const isIn = t.type === 'cashin';
           running += isIn ? Number(t.amount) : -Number(t.amount);
           rows.push([
@@ -737,11 +878,12 @@
         });
         filename = `cash_ledger_${active.name}_${active.currency}.csv`;
       } else {
-        const sorted = [...(active.cardTransactions || [])].sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
         rows = [['Date', 'Card', 'Shop Name', 'Item Name', 'Amount', 'Travel Related']];
-        let total = 0;
-        sorted.forEach(t => {
-          if (t.travelRelated) total += Number(t.amount);
+        let allTotal = 0;
+        let travelTotal = 0;
+        (active.cardTransactions || []).forEach(t => {
+          allTotal += Number(t.amount);
+          if (t.travelRelated) travelTotal += Number(t.amount);
           rows.push([
             t.date,
             `"${String(t.card).replace(/"/g, '""')}"`,
@@ -751,7 +893,8 @@
             t.travelRelated ? 'Yes' : 'No'
           ]);
         });
-        rows.push(['', '', '', 'Travel Related Total', total, '']);
+        rows.push(['', '', '', 'All Total', allTotal, '']);
+        rows.push(['', '', '', 'Travel Related Total (Exclude Non-Travel)', travelTotal, '']);
         filename = `credit_card_${active.name}_${active.currency}.csv`;
       }
 
@@ -763,39 +906,6 @@
       a.download = filename;
       a.click();
       URL.revokeObjectURL(url);
-    }
-
-    // Backup / Sync Modal
-    function openBackupModal() {
-      document.getElementById('sync-textarea').value = JSON.stringify(state);
-      document.getElementById('backup-modal').classList.remove('hidden');
-      document.getElementById('backup-modal').classList.add('flex');
-    }
-
-    function closeBackupModal() {
-      document.getElementById('backup-modal').classList.add('hidden');
-      document.getElementById('backup-modal').classList.remove('flex');
-    }
-
-    function generateBackupCode() {
-      const ta = document.getElementById('sync-textarea');
-      ta.value = JSON.stringify(state);
-      ta.select();
-      navigator.clipboard?.writeText(ta.value);
-      alert('已複製全部國家 (Cash + Credit Card) 資料！');
-    }
-
-    function importBackupCode() {
-      try {
-        const parsed = JSON.parse(document.getElementById('sync-textarea').value.trim());
-        if (!parsed.countries || !Array.isArray(parsed.countries)) throw new Error('Invalid');
-        state = parsed;
-        closeBackupModal();
-        saveState();
-        alert('匯入成功！');
-      } catch (e) {
-        alert('同步碼格式不正確，請重新貼上。');
-      }
     }
 
     render();
