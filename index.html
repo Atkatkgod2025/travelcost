@@ -133,6 +133,18 @@
     <main id="view-cash" class="flex-1 p-4 space-y-4">
       <!-- Balance Summary Card -->
       <section class="ana-summary-card bg-slate-900 text-white rounded-2xl p-4 shadow-sm">
+        <!-- Trip Title Input (Heading) -->
+        <div class="mb-3 flex items-center gap-2 border-b border-white/15 pb-2 relative z-10">
+          <span class="text-xs text-sky-200/90 shrink-0">🏷️</span>
+          <input
+            type="text"
+            id="trip-title-cash"
+            oninput="updateTripTitle(this.value)"
+            placeholder="輸入行程標題，例如：Japan_202612"
+            class="w-full bg-white/10 hover:bg-white/15 focus:bg-white/20 text-white placeholder-white/50 text-sm font-semibold px-2.5 py-1 rounded-lg border border-white/20 focus:outline-none focus:ring-1 focus:ring-sky-300 transition"
+          />
+        </div>
+
         <div class="flex items-center justify-between mb-1">
           <span class="text-xs text-slate-200 font-medium" id="balance-label">目前剩餘現金</span>
           <span class="text-xs text-sky-200 font-semibold" id="currency-badge">JPY</span>
@@ -191,6 +203,18 @@
     <main id="view-card" class="hidden flex-1 p-4 space-y-4">
       <!-- Credit Card Summary Card -->
       <section class="ana-summary-card bg-indigo-950 text-white rounded-2xl p-4 shadow-sm">
+        <!-- Trip Title Input (Heading) -->
+        <div class="mb-3 flex items-center gap-2 border-b border-white/15 pb-2 relative z-10">
+          <span class="text-xs text-sky-200/90 shrink-0">🏷️</span>
+          <input
+            type="text"
+            id="trip-title-card"
+            oninput="updateTripTitle(this.value)"
+            placeholder="輸入行程標題，例如：Japan_202612"
+            class="w-full bg-white/10 hover:bg-white/15 focus:bg-white/20 text-white placeholder-white/50 text-sm font-semibold px-2.5 py-1 rounded-lg border border-white/20 focus:outline-none focus:ring-1 focus:ring-sky-300 transition"
+          />
+        </div>
+
         <div class="flex items-center justify-between mb-1">
           <span class="text-xs text-sky-100 font-medium" id="card-total-label">旅行相關總額 (Exclude 非旅行)</span>
           <span class="text-xs text-sky-200 font-semibold" id="card-currency-badge">JPY</span>
@@ -401,6 +425,7 @@
             emoji: '🇯🇵',
             currency: 'JPY',
             symbol: '¥',
+            tripTitle: '',
             bookForward: 0,
             transactions: [
               { id: 'demo1', date: '2026-12-20', type: 'expense', category: 'Food', description: 'curry chick@coco', amount: 5000 }
@@ -420,6 +445,7 @@
             if (!Array.isArray(parsed.customCards)) parsed.customCards = [];
             parsed.customCards = parsed.customCards.map(n => n === 'ANA apple' ? 'ANA (Apple pay)' : n);
             parsed.countries.forEach(c => {
+              if (typeof c.tripTitle !== 'string') c.tripTitle = '';
               if (!Array.isArray(c.transactions)) c.transactions = [];
               if (!Array.isArray(c.cardTransactions)) c.cardTransactions = [];
               c.cardTransactions.forEach(tx => {
@@ -438,8 +464,19 @@
       render();
     }
 
+    function updateTripTitle(val) {
+      const active = getActiveCountry();
+      active.tripTitle = val;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      const cashInput = document.getElementById('trip-title-cash');
+      const cardInput = document.getElementById('trip-title-card');
+      if (cashInput && cashInput.value !== val) cashInput.value = val;
+      if (cardInput && cardInput.value !== val) cardInput.value = val;
+    }
+
     function getActiveCountry() {
       const c = state.countries.find(c => c.id === state.activeId) || state.countries[0];
+      if (typeof c.tripTitle !== 'string') c.tripTitle = '';
       if (!Array.isArray(c.cardTransactions)) c.cardTransactions = [];
       return c;
     }
@@ -464,6 +501,12 @@
       const active = getActiveCountry();
       const isANA = isJapanCountry(active);
       document.body.classList.toggle('theme-ana', isANA);
+
+      // Sync trip title inputs without losing focus
+      const cashTitleEl = document.getElementById('trip-title-cash');
+      const cardTitleEl = document.getElementById('trip-title-card');
+      if (cashTitleEl && document.activeElement !== cashTitleEl) cashTitleEl.value = active.tripTitle || '';
+      if (cardTitleEl && document.activeElement !== cardTitleEl) cardTitleEl.value = active.tripTitle || '';
 
       const cashBtn = document.getElementById('mode-btn-cash');
       const cardBtn = document.getElementById('mode-btn-card');
@@ -972,7 +1015,7 @@
     function quickAddCountry(name, code, currency, symbol) {
       const emojiMap = { KR: '🇰🇷', TH: '🇹🇭', TW: '🇹🇼', GB: '🇬🇧', EU: '🇪🇺', US: '🇺🇸' };
       const id = 'c_' + code.toLowerCase() + '_' + Date.now();
-      state.countries.push({ id, name, emoji: emojiMap[code] || '🌍', currency, symbol, bookForward: 0, transactions: [], cardTransactions: [] });
+      state.countries.push({ id, name, emoji: emojiMap[code] || '🌍', currency, symbol, tripTitle: '', bookForward: 0, transactions: [], cardTransactions: [] });
       state.activeId = id;
       closeCountryModal();
       saveState();
@@ -985,7 +1028,7 @@
       const currency = document.getElementById('new-country-code').value.trim().toUpperCase();
       const symbol = document.getElementById('new-country-symbol').value.trim();
       const id = 'c_' + Date.now();
-      state.countries.push({ id, name, emoji, currency, symbol, bookForward: 0, transactions: [], cardTransactions: [] });
+      state.countries.push({ id, name, emoji, currency, symbol, tripTitle: '', bookForward: 0, transactions: [], cardTransactions: [] });
       state.activeId = id;
       closeCountryModal();
       saveState();
@@ -993,12 +1036,22 @@
 
     function exportCSV() {
       const active = getActiveCountry();
+      const titleText = (active.tripTitle || '').trim();
+      const safeFileTitle = titleText
+        ? titleText.replace(/[\\/:*?"<>|]/g, '_')
+        : active.name;
+
       let rows = [];
       let filename = '';
 
+      if (titleText) {
+        rows.push(['Trip Title', `"${titleText.replace(/"/g, '""')}"`]);
+        rows.push([]);
+      }
+
       if (currentMode === 'cash') {
         let running = Number(active.bookForward) || 0;
-        rows = [['Date', 'Category', 'Description', 'Cash In', 'Expense', 'Running Balance']];
+        rows.push(['Date', 'Category', 'Description', 'Cash In', 'Expense', 'Running Balance']);
         rows.push(['', 'Brought Forward', 'Opening Balance', '', '', running]);
         active.transactions.forEach(t => {
           const isIn = t.type === 'cashin';
@@ -1012,9 +1065,9 @@
             running
           ]);
         });
-        filename = `cash_ledger_${active.name}_${active.currency}.csv`;
+        filename = `${safeFileTitle}_cash_${active.currency}.csv`;
       } else {
-        rows = [['Date', 'Card', 'Shop Name', 'Item Name', 'Amount', 'Travel Related']];
+        rows.push(['Date', 'Card', 'Shop Name', 'Item Name', 'Amount', 'Travel Related']);
         let allTotal = 0;
         let travelTotal = 0;
         (active.cardTransactions || []).forEach(t => {
@@ -1031,7 +1084,7 @@
         });
         rows.push(['', '', '', 'All Total', allTotal, '']);
         rows.push(['', '', '', 'Travel Related Total (Exclude Non-Travel)', travelTotal, '']);
-        filename = `credit_card_${active.name}_${active.currency}.csv`;
+        filename = `${safeFileTitle}_card_${active.currency}.csv`;
       }
 
       const csv = '\uFEFF' + rows.map(r => r.join(',')).join('\n');
