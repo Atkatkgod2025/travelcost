@@ -59,6 +59,11 @@
       border-color: rgba(255, 255, 255, 0.35);
       color: #ffffff;
     }
+    body.theme-ana .ana-reset-btn {
+      background-color: rgba(244, 63, 94, 0.25);
+      border-color: rgba(253, 164, 175, 0.45);
+      color: #ffe4e6;
+    }
     body.theme-ana .ana-mode-wrap {
       background-color: rgba(255, 255, 255, 0.15);
     }
@@ -106,7 +111,10 @@
           <span class="text-xl" id="header-emoji">💴</span>
           <h1 class="font-bold text-lg tracking-tight text-slate-900">Travel Ledger</h1>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-1.5">
+          <button onclick="openResetModal()" class="ana-reset-btn text-xs font-medium bg-rose-50 text-rose-700 border border-rose-200 px-2.5 py-1.5 rounded-lg active:scale-95 transition">
+            Reset
+          </button>
           <button onclick="exportCSV()" class="ana-export-btn text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200 px-3 py-1.5 rounded-lg active:scale-95 transition">
             匯出 Excel
           </button>
@@ -261,6 +269,35 @@
         <div id="card-tx-list" class="divide-y divide-slate-100"></div>
       </section>
     </main>
+  </div>
+
+  <!-- Reset / Start New Trip / Delete Country Modal -->
+  <div id="reset-modal" class="fixed inset-0 bg-slate-900/50 hidden items-end sm:items-center justify-center z-50">
+    <div class="bg-white w-full max-w-lg rounded-t-2xl sm:rounded-2xl p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-base text-slate-900" id="reset-modal-title">管理／重置此國家</h3>
+        <button onclick="closeResetModal()" class="text-slate-400 hover:text-slate-600 text-xl leading-none">&times;</button>
+      </div>
+      <div class="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-xl p-3">
+        ⚠️ 清空或刪除前請確保你已經撳咗右上角 <strong>「匯出 Excel」</strong> 留底！以下操作只會影響目前揀緊嘅國家（<span id="reset-country-name" class="font-semibold">日本</span>），自訂卡名會保留。
+      </div>
+      <div class="space-y-2.5">
+        <button onclick="confirmReset(true)" class="w-full py-3 px-4 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-left transition">
+          <div class="text-sm font-semibold">保留剩餘現金 → 做下次 Brought Forward</div>
+          <div class="text-[11px] text-sky-100 mt-0.5" id="reset-carry-preview">清空舊紀錄，並將 Brought Forward 設為 ¥0</div>
+        </button>
+        <button onclick="confirmReset(false)" class="w-full py-3 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-left transition">
+          <div class="text-sm font-semibold">全部歸零 (Cash + Card + Brought Forward)</div>
+          <div class="text-[11px] text-rose-100 mt-0.5">清空所有舊紀錄、行程標題，餘額由 0 重新計</div>
+        </button>
+        <button id="delete-country-btn" onclick="confirmDeleteCountry()" class="w-full py-2.5 px-4 rounded-xl border border-rose-300 bg-rose-50 hover:bg-rose-100 text-rose-700 text-sm font-semibold transition">
+          🗑️ 刪除此國家分頁
+        </button>
+        <button onclick="closeResetModal()" class="w-full py-2.5 rounded-xl border border-slate-300 text-sm font-medium text-slate-700">
+          取消
+        </button>
+      </div>
+    </div>
   </div>
 
   <!-- Add/Edit Cash Entry Modal -->
@@ -481,6 +518,12 @@
       return c;
     }
 
+    function getCashBalance(country) {
+      const cashIn = (country.transactions || []).filter(t => t.type === 'cashin').reduce((s, t) => s + Number(t.amount), 0);
+      const expense = (country.transactions || []).filter(t => t.type === 'expense').reduce((s, t) => s + Number(t.amount), 0);
+      return (Number(country.bookForward) || 0) + cashIn - expense;
+    }
+
     function getAllCardNames(extraList = []) {
       const set = new Set([...PRESET_CARDS, ...(state.customCards || []), ...extraList]);
       return [...set].filter(Boolean);
@@ -502,7 +545,6 @@
       const isANA = isJapanCountry(active);
       document.body.classList.toggle('theme-ana', isANA);
 
-      // Sync trip title inputs without losing focus
       const cashTitleEl = document.getElementById('trip-title-cash');
       const cardTitleEl = document.getElementById('trip-title-card');
       if (cashTitleEl && document.activeElement !== cashTitleEl) cashTitleEl.value = active.tripTitle || '';
@@ -700,6 +742,61 @@
       }).join('');
 
       if (canDrag) enableDragAndDrop(listEl, 'card');
+    }
+
+    function openResetModal() {
+      const active = getActiveCountry();
+      const bal = getCashBalance(active);
+      document.getElementById('reset-country-name').textContent = `${active.emoji} ${active.name}`;
+      document.getElementById('reset-carry-preview').textContent =
+        `清空 Cash 與 Card 舊紀錄，並將 Brought Forward 設為 ${formatMoney(bal, active.symbol)}`;
+
+      const delBtn = document.getElementById('delete-country-btn');
+      if (state.countries.length <= 1) {
+        delBtn.classList.add('hidden');
+      } else {
+        delBtn.classList.remove('hidden');
+        delBtn.textContent = `🗑️ 刪除「${active.emoji} ${active.name}」分頁`;
+      }
+
+      document.getElementById('reset-modal').classList.remove('hidden');
+      document.getElementById('reset-modal').classList.add('flex');
+    }
+
+    function closeResetModal() {
+      document.getElementById('reset-modal').classList.add('hidden');
+      document.getElementById('reset-modal').classList.remove('flex');
+    }
+
+    function confirmReset(carryForward) {
+      const active = getActiveCountry();
+      const msg = carryForward
+        ? `確定開始新一轉 Trip？\n\n將會清空 ${active.name} 嘅舊 Cash 與 Card 紀錄，並保留剩餘現金 ${formatMoney(getCashBalance(active), active.symbol)} 做下次 Brought Forward。`
+        : `確定全部歸零？\n\n將會清空 ${active.name} 嘅所有 Cash、Card 紀錄、Trip Title 同 Brought Forward。`;
+      if (!confirm(msg)) return;
+
+      const nextBf = carryForward ? getCashBalance(active) : 0;
+      active.bookForward = nextBf;
+      active.tripTitle = '';
+      active.transactions = [];
+      active.cardTransactions = [];
+      activeCategoryFilter = null;
+      activeCardFilter = null;
+      closeResetModal();
+      saveState();
+    }
+
+    function confirmDeleteCountry() {
+      if (state.countries.length <= 1) return;
+      const active = getActiveCountry();
+      if (!confirm(`確定刪除「${active.emoji} ${active.name}」成個分頁？入面所有 Cash 與 Card 紀錄會一併移除。`)) return;
+
+      state.countries = state.countries.filter(c => c.id !== active.id);
+      state.activeId = state.countries[0].id;
+      activeCategoryFilter = null;
+      activeCardFilter = null;
+      closeResetModal();
+      saveState();
     }
 
     function enableDragAndDrop(container, mode) {
