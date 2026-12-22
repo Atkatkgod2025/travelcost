@@ -8,6 +8,11 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
+    :root {
+      /* 如果你想用自己搵到嘅 ANA 787 / A380 高清相片網址，直接貼落下面雙引號入面即可 */
+      --ana-bg-image: url("https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/ANA_Boeing_787-10_JA901A_taking_off_from_Tokyo_Haneda_Airport.jpg/1600px-ANA_Boeing_787-10_JA901A_taking_off_from_Tokyo_Haneda_Airport.jpg");
+    }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       background-color: #f4f5f7;
@@ -23,10 +28,20 @@
 
     /* ANA Theme (applied only when Japan is selected) */
     body.theme-ana {
-      background-color: #f0f5fa;
+      background-color: #dce9f5;
+      background-image:
+        linear-gradient(180deg, rgba(235, 244, 252, 0.72) 0%, rgba(220, 235, 248, 0.84) 45%, rgba(240, 246, 252, 0.92) 100%),
+        var(--ana-bg-image),
+        linear-gradient(160deg, #002B5C 0%, #00467F 45%, #5ba7d6 100%);
+      background-size: cover;
+      background-position: center 22%;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
     }
     body.theme-ana .ana-header {
-      background: linear-gradient(135deg, #001f42 0%, #00467F 75%, #0066a4 100%);
+      background: linear-gradient(135deg, rgba(0, 31, 66, 0.92) 0%, rgba(0, 70, 127, 0.90) 75%, rgba(0, 102, 164, 0.90) 100%);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border-bottom-color: #0095D9;
       color: #ffffff;
     }
@@ -40,7 +55,7 @@
     }
     .ana-stripe { display: none; }
     body.theme-ana .ana-export-btn {
-      background-color: rgba(255, 255, 255, 0.14);
+      background-color: rgba(255, 255, 255, 0.16);
       border-color: rgba(255, 255, 255, 0.35);
       color: #ffffff;
     }
@@ -48,10 +63,12 @@
       background-color: rgba(255, 255, 255, 0.15);
     }
     body.theme-ana .ana-mode-inactive {
-      color: rgba(255, 255, 255, 0.78);
+      color: rgba(255, 255, 255, 0.80);
     }
     body.theme-ana .ana-summary-card {
-      background: linear-gradient(135deg, #002B5C 0%, #00467F 65%, #0095D9 135%) !important;
+      background: linear-gradient(135deg, rgba(0, 43, 92, 0.92) 0%, rgba(0, 70, 127, 0.90) 65%, rgba(0, 149, 217, 0.88) 135%) !important;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       position: relative;
       overflow: hidden;
     }
@@ -63,8 +80,13 @@
       width: 120px;
       height: 120px;
       border-radius: 9999px;
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.08);
       pointer-events: none;
+    }
+    body.theme-ana .ana-card-surface {
+      background-color: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
     }
     body.theme-ana .ana-primary-btn {
       background-color: #00467F !important;
@@ -72,10 +94,6 @@
     body.theme-ana .ana-primary-btn:hover {
       background-color: #003561 !important;
     }
-    body.theme-ana .ana-badge-tag {
-      display: inline-flex !important;
-    }
-    .ana-badge-tag { display: none; }
   </style>
 </head>
 <body class="text-slate-800 pb-20">
@@ -86,10 +104,7 @@
       <div class="px-4 py-3 flex items-center justify-between">
         <div class="flex items-center gap-2">
           <span class="text-xl" id="header-emoji">💴</span>
-          <div class="flex items-baseline gap-2">
-            <h1 class="font-bold text-lg tracking-tight text-slate-900">Travel Ledger</h1>
-            <span class="ana-badge-tag text-[10px] font-extrabold tracking-widest uppercase px-1.5 py-0.5 rounded bg-sky-400/20 text-sky-100 border border-sky-300/30">ANA</span>
-          </div>
+          <h1 class="font-bold text-lg tracking-tight text-slate-900">Travel Ledger</h1>
         </div>
         <div class="flex items-center gap-2">
           <button onclick="exportCSV()" class="ana-export-btn text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200 px-3 py-1.5 rounded-lg active:scale-95 transition">
@@ -145,13 +160,13 @@
         <button onclick="openEntryModal('expense')" class="ana-primary-btn bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-xl shadow-sm active:scale-98 transition text-sm">
           ＋ 記支出 (Expense)
         </button>
-        <button onclick="openEntryModal('cashin')" class="bg-white border border-slate-300 text-slate-800 font-semibold py-3 rounded-xl shadow-sm active:scale-98 transition text-sm">
+        <button onclick="openEntryModal('cashin')" class="ana-card-surface bg-white border border-slate-300 text-slate-800 font-semibold py-3 rounded-xl shadow-sm active:scale-98 transition text-sm">
           ＋ 唱錢 (Cash In)
         </button>
       </section>
 
       <!-- Category Breakdown -->
-      <section class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+      <section class="ana-card-surface bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
         <div class="flex items-center justify-between mb-2.5">
           <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">分類統計</h2>
           <button onclick="clearFilter()" id="clear-filter-btn" class="hidden text-xs text-sky-700 font-medium">顯示全部</button>
@@ -160,7 +175,7 @@
       </section>
 
       <!-- Transaction Ledger -->
-      <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <section class="ana-card-surface bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
           <div>
             <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">現金流水帳明細</h2>
@@ -202,7 +217,7 @@
       </section>
 
       <!-- Card Breakdown -->
-      <section class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+      <section class="ana-card-surface bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
         <div class="flex items-center justify-between mb-2.5">
           <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">按卡統計 (只計旅行相關)</h2>
           <button onclick="clearCardFilter()" id="clear-card-filter-btn" class="hidden text-xs text-sky-700 font-medium">顯示全部</button>
@@ -211,7 +226,7 @@
       </section>
 
       <!-- Credit Card List -->
-      <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <section class="ana-card-surface bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
           <div>
             <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">信用卡消費紀錄</h2>
@@ -286,7 +301,7 @@
               <option value="AE">AE</option>
               <option value="AE explorer">AE explorer</option>
               <option value="ANA card">ANA card</option>
-              <option value="ANA apple">ANA apple</option>
+              <option value="ANA (Apple pay)">ANA (Apple pay)</option>
             </select>
           </div>
         </div>
@@ -362,7 +377,7 @@
     const STORAGE_KEY = 'travel_cash_ledger_v2';
     const CATEGORIES = ['Food', 'Transport', 'Sightseeing', 'Stamp', 'Others'];
     const CAT_EMOJI = { Food: '🍜', Transport: '🚆', Sightseeing: '⛩️', Stamp: '📮', Others: '🛍️' };
-    const PRESET_CARDS = ['AE', 'AE explorer', 'ANA card', 'ANA apple'];
+    const PRESET_CARDS = ['AE', 'AE explorer', 'ANA card', 'ANA (Apple pay)'];
     const ADD_NEW_CARD_VAL = '__ADD_NEW_CARD__';
 
     let state = loadState();
@@ -403,9 +418,13 @@
           const parsed = JSON.parse(raw);
           if (parsed && Array.isArray(parsed.countries) && parsed.countries.length > 0) {
             if (!Array.isArray(parsed.customCards)) parsed.customCards = [];
+            parsed.customCards = parsed.customCards.map(n => n === 'ANA apple' ? 'ANA (Apple pay)' : n);
             parsed.countries.forEach(c => {
               if (!Array.isArray(c.transactions)) c.transactions = [];
               if (!Array.isArray(c.cardTransactions)) c.cardTransactions = [];
+              c.cardTransactions.forEach(tx => {
+                if (tx.card === 'ANA apple') tx.card = 'ANA (Apple pay)';
+              });
             });
             return parsed;
           }
@@ -512,7 +531,7 @@
         const sum = active.transactions.filter(t => t.type === 'expense' && t.category === cat).reduce((s, t) => s + Number(t.amount), 0);
         const selected = activeCategoryFilter === cat;
         return `<button onclick="toggleFilter('${cat}')" class="text-left p-2.5 rounded-xl border transition ${
-          selected ? (isANA ? 'bg-sky-50 border-sky-400' : 'bg-indigo-50 border-indigo-300') : 'bg-slate-50 border-slate-100 hover:border-slate-200'
+          selected ? (isANA ? 'bg-sky-50 border-sky-400' : 'bg-indigo-50 border-indigo-300') : 'bg-slate-50/90 border-slate-100 hover:border-slate-200'
         }">
           <div class="text-[11px] text-slate-500 mb-0.5">${CAT_EMOJI[cat] || ''} ${cat}</div>
           <div class="text-xs font-bold text-slate-800">${formatMoney(sum, active.symbol)}</div>
@@ -544,7 +563,7 @@
 
       listEl.innerHTML = displayList.map(t => {
         const isIn = t.type === 'cashin';
-        return `<div class="px-3 py-3 flex items-center justify-between gap-2 bg-white transition" data-id="${t.id}" ${canDrag ? 'draggable="true"' : ''}>
+        return `<div class="px-3 py-3 flex items-center justify-between gap-2 bg-white/80 transition" data-id="${t.id}" ${canDrag ? 'draggable="true"' : ''}>
           <div class="flex items-center gap-2 min-w-0">
             ${canDrag ? `<span class="drag-handle text-slate-300 hover:text-slate-500 text-base leading-none select-none px-1" title="拖拉排序">⋮⋮</span>` : ''}
             <div class="min-w-0">
@@ -589,7 +608,7 @@
         const sum = cards.filter(t => t.card === name && t.travelRelated).reduce((s, t) => s + Number(t.amount), 0);
         const selected = activeCardFilter === name;
         return `<button onclick="toggleCardFilter('${escapeJs(name)}')" class="text-left px-3 py-2 rounded-xl border transition ${
-          selected ? (isANA ? 'bg-sky-50 border-sky-400' : 'bg-indigo-50 border-indigo-300') : 'bg-slate-50 border-slate-100 hover:border-slate-200'
+          selected ? (isANA ? 'bg-sky-50 border-sky-400' : 'bg-indigo-50 border-indigo-300') : 'bg-slate-50/90 border-slate-100 hover:border-slate-200'
         }">
           <div class="text-[11px] text-slate-500 mb-0.5">💳 ${escapeHtml(name)}</div>
           <div class="text-xs font-bold text-slate-800">${formatMoney(sum, active.symbol)}</div>
@@ -615,7 +634,7 @@
 
       listEl.innerHTML = displayList.map(t => {
         const isRel = !!t.travelRelated;
-        return `<div class="px-3 py-3 flex items-center justify-between gap-2 transition ${isRel ? 'bg-white' : 'bg-slate-50'}" data-id="${t.id}" ${canDrag ? 'draggable="true"' : ''}>
+        return `<div class="px-3 py-3 flex items-center justify-between gap-2 transition ${isRel ? 'bg-white/80' : 'bg-slate-50/90'}" data-id="${t.id}" ${canDrag ? 'draggable="true"' : ''}>
           <div class="flex items-center gap-2 min-w-0">
             ${canDrag ? `<span class="drag-handle text-slate-300 hover:text-slate-500 text-base leading-none select-none px-1" title="拖拉排序">⋮⋮</span>` : ''}
             <input type="checkbox" ${isRel ? 'checked' : ''} onchange="toggleCardTravelRelated('${t.id}')" class="w-4 h-4 text-[#00467F] rounded border-slate-300 shrink-0" title="同旅行有關" />
