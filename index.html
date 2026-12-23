@@ -23,7 +23,7 @@
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .drag-handle { touch-action: none; cursor: grab; }
     .drag-handle:active { cursor: grabbing; }
-    .dragging-row { opacity: 0.5; background-color: #eef2ff !important; }
+    .dragging-row { opacity: 0.55; background-color: #eef2ff !important; }
     .drag-over-row { border-top: 2px solid #00467F !important; }
 
     /* ANA Theme (applied only when Japan is selected) */
@@ -196,12 +196,17 @@
 
       <!-- Transaction Ledger -->
       <section class="ana-card-surface bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-        <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
-          <div>
+        <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between gap-2">
+          <div class="min-w-0">
             <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">現金流水帳明細</h2>
-            <p class="text-[10px] text-slate-400 mt-0.5" id="cash-drag-hint">按住左側 ⋮⋮ 可上下拖拉排序</p>
+            <p class="text-[10px] text-slate-400 mt-0.5" id="cash-drag-hint">按住左側 ⋮⋮ 可拖拉（貼邊自動滾動）</p>
           </div>
-          <span class="text-xs text-slate-400" id="tx-count">0 筆</span>
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="sortByDate('cash')" class="text-[11px] font-semibold px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 active:scale-95 transition">
+              ⇅ 按日期排
+            </button>
+            <span class="text-xs text-slate-400" id="tx-count">0 筆</span>
+          </div>
         </div>
         <div id="tx-list" class="divide-y divide-slate-100"></div>
       </section>
@@ -259,12 +264,17 @@
 
       <!-- Credit Card List -->
       <section class="ana-card-surface bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-        <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
-          <div>
+        <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between gap-2">
+          <div class="min-w-0">
             <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">信用卡消費紀錄</h2>
-            <p class="text-[10px] text-slate-400 mt-0.5" id="card-drag-hint">按住左側 ⋮⋮ 可上下拖拉排序</p>
+            <p class="text-[10px] text-slate-400 mt-0.5" id="card-drag-hint">按住左側 ⋮⋮ 可拖拉（貼邊自動滾動）</p>
           </div>
-          <span class="text-xs text-slate-400" id="card-tx-count">0 筆</span>
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="sortByDate('card')" class="text-[11px] font-semibold px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 active:scale-95 transition">
+              ⇅ 按日期排
+            </button>
+            <span class="text-xs text-slate-400" id="card-tx-count">0 筆</span>
+          </div>
         </div>
         <div id="card-tx-list" class="divide-y divide-slate-100"></div>
       </section>
@@ -318,7 +328,7 @@
           <div id="category-field">
             <label class="block text-xs font-medium text-slate-600 mb-1">種類 (Category)</label>
             <select id="entry-category" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-600">
-              <option value="Food">Food</option>
+              <option value="F&B">F&B</option>
               <option value="Transport">Transport</option>
               <option value="Sightseeing">Sightseeing</option>
               <option value="Stamp">Stamp</option>
@@ -436,8 +446,8 @@
 
   <script>
     const STORAGE_KEY = 'travel_cash_ledger_v2';
-    const CATEGORIES = ['Food', 'Transport', 'Sightseeing', 'Stamp', 'Others'];
-    const CAT_EMOJI = { Food: '🍜', Transport: '🚆', Sightseeing: '⛩️', Stamp: '📮', Others: '🛍️' };
+    const CATEGORIES = ['F&B', 'Transport', 'Sightseeing', 'Stamp', 'Others'];
+    const CAT_EMOJI = { 'F&B': '🍜', Transport: '🚆', Sightseeing: '⛩️', Stamp: '📮', Others: '🛍️' };
     const PRESET_CARDS = ['AE', 'AE explorer', 'ANA card', 'ANA (Apple pay)'];
     const ADD_NEW_CARD_VAL = '__ADD_NEW_CARD__';
 
@@ -465,7 +475,7 @@
             tripTitle: '',
             bookForward: 0,
             transactions: [
-              { id: 'demo1', date: '2026-12-20', type: 'expense', category: 'Food', description: 'curry chick@coco', amount: 5000 }
+              { id: 'demo1', date: '2026-12-20', type: 'expense', category: 'F&B', description: 'curry chick@coco', amount: 5000 }
             ],
             cardTransactions: []
           }
@@ -484,6 +494,10 @@
             parsed.countries.forEach(c => {
               if (typeof c.tripTitle !== 'string') c.tripTitle = '';
               if (!Array.isArray(c.transactions)) c.transactions = [];
+              // Auto-migrate legacy "Food" category to "F&B"
+              c.transactions.forEach(tx => {
+                if (tx.category === 'Food') tx.category = 'F&B';
+              });
               if (!Array.isArray(c.cardTransactions)) c.cardTransactions = [];
               c.cardTransactions.forEach(tx => {
                 if (tx.card === 'ANA apple') tx.card = 'ANA (Apple pay)';
@@ -499,6 +513,26 @@
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       render();
+    }
+
+    function sortByDate(mode) {
+      const active = getActiveCountry();
+      const arr = mode === 'cash' ? active.transactions : active.cardTransactions;
+      if (!arr || arr.length <= 1) return;
+      // Stable sort by date ascending (keeps original order within the same date)
+      const indexed = arr.map((item, idx) => ({ item, idx }));
+      indexed.sort((a, b) => {
+        const dA = a.item.date || '';
+        const dB = b.item.date || '';
+        if (dA !== dB) return dA.localeCompare(dB);
+        return a.idx - b.idx;
+      });
+      if (mode === 'cash') {
+        active.transactions = indexed.map(x => x.item);
+      } else {
+        active.cardTransactions = indexed.map(x => x.item);
+      }
+      saveState();
     }
 
     function updateTripTitle(val) {
@@ -615,10 +649,10 @@
       catEl.innerHTML = CATEGORIES.map(cat => {
         const sum = active.transactions.filter(t => t.type === 'expense' && t.category === cat).reduce((s, t) => s + Number(t.amount), 0);
         const selected = activeCategoryFilter === cat;
-        return `<button onclick="toggleFilter('${cat}')" class="text-left p-2.5 rounded-xl border transition ${
+        return `<button onclick="toggleFilter('${escapeJs(cat)}')" class="text-left p-2.5 rounded-xl border transition ${
           selected ? (isANA ? 'bg-sky-50 border-sky-400' : 'bg-indigo-50 border-indigo-300') : 'bg-slate-50/90 border-slate-100 hover:border-slate-200'
         }">
-          <div class="text-[11px] text-slate-500 mb-0.5">${CAT_EMOJI[cat] || ''} ${cat}</div>
+          <div class="text-[11px] text-slate-500 mb-0.5">${CAT_EMOJI[cat] || ''} ${escapeHtml(cat)}</div>
           <div class="text-xs font-bold text-slate-800">${formatMoney(sum, active.symbol)}</div>
         </button>`;
       }).join('');
@@ -631,7 +665,7 @@
 
       const canDrag = !activeCategoryFilter;
       document.getElementById('cash-drag-hint').textContent = canDrag
-        ? '按住左側 ⋮⋮ 可上下拖拉排序（由上至下計餘額）'
+        ? '按住左側 ⋮⋮ 可拖拉（貼邊自動滾動）'
         : '篩選中暫停拖拉排序';
 
       let displayList = withBalance;
@@ -654,7 +688,7 @@
             <div class="min-w-0">
               <div class="flex items-center gap-1.5 mb-0.5">
                 <span class="text-xs font-semibold text-slate-900 truncate">${escapeHtml(t.description)}</span>
-                <span class="text-[10px] px-1.5 py-0.5 rounded font-medium ${isIn ? 'bg-emerald-50 text-emerald-700' : (isANA ? 'bg-sky-50 text-[#00467F]' : 'bg-slate-100 text-slate-600')}">${isIn ? 'Cash In' : t.category}</span>
+                <span class="text-[10px] px-1.5 py-0.5 rounded font-medium ${isIn ? 'bg-emerald-50 text-emerald-700' : (isANA ? 'bg-sky-50 text-[#00467F]' : 'bg-slate-100 text-slate-600')}">${isIn ? 'Cash In' : escapeHtml(t.category)}</span>
               </div>
               <div class="text-[11px] text-slate-400">${t.date} · 餘額 ${formatMoney(t.runningBalance, active.symbol)}</div>
             </div>
@@ -702,7 +736,7 @@
 
       const canDrag = !activeCardFilter;
       document.getElementById('card-drag-hint').textContent = canDrag
-        ? '按住左側 ⋮⋮ 可上下拖拉排序'
+        ? '按住左側 ⋮⋮ 可拖拉（貼邊自動滾動）'
         : '篩選中暫停拖拉排序';
 
       let displayList = cards;
@@ -799,8 +833,13 @@
       saveState();
     }
 
+    // Drag & Drop with mobile Touch Auto-Scroll when near top/bottom edge
     function enableDragAndDrop(container, mode) {
       let draggingEl = null;
+      let autoScrollTimer = null;
+      let scrollSpeed = 0;
+      let lastTouchX = 0;
+      let lastTouchY = 0;
 
       function reorderArray(fromId, toId) {
         if (!fromId || !toId || fromId === toId) return;
@@ -812,6 +851,40 @@
         const [moved] = arr.splice(fromIdx, 1);
         arr.splice(toIdx, 0, moved);
         saveState();
+      }
+
+      function stopAutoScroll() {
+        if (autoScrollTimer) {
+          cancelAnimationFrame(autoScrollTimer);
+          autoScrollTimer = null;
+        }
+        scrollSpeed = 0;
+      }
+
+      function updateTargetAtPoint(x, y) {
+        const elUnder = document.elementFromPoint(x, y);
+        const rowUnder = elUnder ? elUnder.closest('[data-id]') : null;
+        container.querySelectorAll('.drag-over-row').forEach(el => el.classList.remove('drag-over-row'));
+        if (rowUnder && rowUnder !== draggingEl && container.contains(rowUnder)) {
+          rowUnder.classList.add('drag-over-row');
+          return rowUnder;
+        }
+        return null;
+      }
+
+      function startAutoScrollLoop(getTargetRef, setTargetRef) {
+        if (autoScrollTimer) return;
+        function step() {
+          if (!draggingEl || scrollSpeed === 0) {
+            autoScrollTimer = null;
+            return;
+          }
+          window.scrollBy(0, scrollSpeed);
+          const found = updateTargetAtPoint(lastTouchX, lastTouchY);
+          if (found) setTargetRef(found);
+          autoScrollTimer = requestAnimationFrame(step);
+        }
+        autoScrollTimer = requestAnimationFrame(step);
       }
 
       container.querySelectorAll('[data-id]').forEach(row => {
@@ -854,16 +927,28 @@
             if (!touchDragging) return;
             e.preventDefault();
             const touch = e.touches[0];
-            const elUnder = document.elementFromPoint(touch.clientX, touch.clientY);
-            const rowUnder = elUnder ? elUnder.closest('[data-id]') : null;
-            container.querySelectorAll('.drag-over-row').forEach(el => el.classList.remove('drag-over-row'));
-            if (rowUnder && rowUnder !== draggingEl && container.contains(rowUnder)) {
-              targetRow = rowUnder;
-              rowUnder.classList.add('drag-over-row');
+            lastTouchX = touch.clientX;
+            lastTouchY = touch.clientY;
+
+            const found = updateTargetAtPoint(lastTouchX, lastTouchY);
+            if (found) targetRow = found;
+
+            // Auto-scroll when finger is near top or bottom of viewport
+            const headerOffset = 150;
+            const bottomThreshold = window.innerHeight - 90;
+            if (lastTouchY < headerOffset) {
+              scrollSpeed = -Math.min(18, Math.max(4, (headerOffset - lastTouchY) * 0.25));
+              startAutoScrollLoop(() => targetRow, v => { targetRow = v; });
+            } else if (lastTouchY > bottomThreshold) {
+              scrollSpeed = Math.min(18, Math.max(4, (lastTouchY - bottomThreshold) * 0.25));
+              startAutoScrollLoop(() => targetRow, v => { targetRow = v; });
+            } else {
+              stopAutoScroll();
             }
           }, { passive: false });
 
           handle.addEventListener('touchend', () => {
+            stopAutoScroll();
             if (!touchDragging) return;
             touchDragging = false;
             row.classList.remove('dragging-row');
@@ -871,6 +956,15 @@
             if (draggingEl && targetRow && draggingEl !== targetRow) {
               reorderArray(draggingEl.dataset.id, targetRow.dataset.id);
             }
+            draggingEl = null;
+            targetRow = null;
+          });
+
+          handle.addEventListener('touchcancel', () => {
+            stopAutoScroll();
+            touchDragging = false;
+            row.classList.remove('dragging-row');
+            container.querySelectorAll('.drag-over-row').forEach(el => el.classList.remove('drag-over-row'));
             draggingEl = null;
             targetRow = null;
           });
